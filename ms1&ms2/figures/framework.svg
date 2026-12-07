@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1140" viewBox="0 0 1200 570">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#14213D"/></marker><marker id="ahc" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#C8553D"/></marker><marker id="ahg" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#2E7D32"/></marker><marker id="aht" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="#2A7F8E"/></marker></defs>
+<rect width="1200" height="570" fill="#FFFFFF"/>
+<rect x="8" y="8" width="1184" height="206" rx="8" fill="#F5F7FA" stroke="#14213D" stroke-width="1.4"/>
+<rect x="8" y="8" width="1184" height="32" rx="6" fill="#14213D" stroke="#14213D" stroke-width="1"/>
+<rect x="8" y="28" width="1184" height="12" fill="#14213D"/>
+<rect x="21.6" y="12" width="22.8" height="15.600000000000001" rx="2" fill="#CFE3F5" stroke="#14213D" stroke-width="1.3"/>
+<rect x="23.1" y="13.5" width="19.8" height="12.6" rx="1" fill="#6FA8DC" stroke="#14213D" stroke-width="0.6"/>
+<path d="M18 30.6 H48 L45.0 27.6 H21.0 Z" fill="#BFC8D4" stroke="#14213D" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="58" y="30" font-family="Carlito" font-size="15" font-weight="700" fill="#fff" text-anchor="start">PHASE 1 · TRAINING</text>
+<text x="1180" y="29" font-family="Carlito" font-size="12.5" font-weight="400" fill="#fff" text-anchor="end" font-style="italic">once, offline, on a computer, before deployment</text>
+<rect x="18" y="50" width="216" height="122" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="35" cy="67" r="11" fill="#14213D"/>
+<text x="35" y="71.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="52" y="72" font-family="Carlito" font-size="14" font-weight="700" fill="#14213D" text-anchor="start">Dataset: match labels</text>
+<path d="M26 103.2 V130.8 A10.0 3.2 0 0 0 46 130.8 V103.2" fill="#CFE3F5" stroke="#14213D" stroke-width="1.3" stroke-linejoin="round"/>
+<ellipse cx="36.0" cy="103.2" rx="10.0" ry="3.2" fill="#fff" stroke="#14213D" stroke-width="1.3"/>
+<path d="M26 117.0 A10.0 3.2 0 0 0 46 117.0" fill="none" stroke="#14213D" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M48 109.2 V136.8 A10.0 3.2 0 0 0 68 136.8 V109.2" fill="#FFE9B3" stroke="#14213D" stroke-width="1.3" stroke-linejoin="round"/>
+<ellipse cx="58.0" cy="109.2" rx="10.0" ry="3.2" fill="#fff" stroke="#14213D" stroke-width="1.3"/>
+<path d="M48 123.0 A10.0 3.2 0 0 0 68 123.0" fill="none" stroke="#14213D" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="76" y="96" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">from the dataset</text>
+<text x="76" y="111" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">(e.g. CIC-IDS2017):</text>
+<text x="76" y="126" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">packets file + label file,</text>
+<text x="76" y="141" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">matched by connection</text>
+<text x="76" y="158" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="start">→ attack / normal</text>
+<path d="M236 111.0 H252" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="255" y="50" width="216" height="122" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="272" cy="67" r="11" fill="#14213D"/>
+<text x="272" y="71.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="289" y="72" font-family="Carlito" font-size="14" font-weight="700" fill="#14213D" text-anchor="start">Random code table</text>
+<rect x="263" y="104" width="42" height="34" rx="2" fill="#fff" stroke="#14213D" stroke-width="1.3"/>
+<rect x="263.0" y="104.0" width="10.5" height="8.5" fill="#14213D" stroke="#14213D" stroke-width="0.7"/>
+<rect x="273.5" y="104.0" width="10.5" height="8.5" fill="#14213D" stroke="#14213D" stroke-width="0.7"/>
+<rect x="284.0" y="104.0" width="10.5" height="8.5" fill="#14213D" stroke="#14213D" stroke-width="0.7"/>
+<rect x="294.5" y="104.0" width="10.5" height="8.5" fill="#14213D" stroke="#14213D" stroke-width="0.7"/>
+<rect x="263.0" y="112.5" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="273.5" y="112.5" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="284.0" y="112.5" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="294.5" y="112.5" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="263.0" y="121.0" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="273.5" y="121.0" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="284.0" y="121.0" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="294.5" y="121.0" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="263.0" y="129.5" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="273.5" y="129.5" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="284.0" y="129.5" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<rect x="294.5" y="129.5" width="10.5" height="8.5" fill="#fff" stroke="#14213D" stroke-width="0.7"/>
+<text x="313" y="96" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">kind = size · time · flag</text>
+<text x="313" y="111" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">3 × 2 × 3 = 18 kinds,</text>
+<text x="313" y="126" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">8 random numbers each</text>
+<text x="313" y="141" font-family="Carlito" font-size="11.5" font-weight="400" fill="#5B6B7F" text-anchor="start" font-style="italic">e.g. small · short · SYN:</text>
+<text x="313" y="158" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="start">3, 2, 4, 0, 1, 5, 2, 3</text>
+<path d="M473 111.0 H489" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="492" y="50" width="216" height="122" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="509" cy="67" r="11" fill="#14213D"/>
+<text x="509" y="71.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="526" y="72" font-family="Carlito" font-size="14" font-weight="700" fill="#14213D" text-anchor="start">Encode</text>
+<rect x="502" y="102" width="38" height="38" rx="6" fill="#fff" stroke="#14213D" stroke-width="1.4"/>
+<text x="521.0" y="130.12" font-family="Carlito" font-size="26.599999999999998" font-weight="700" fill="#14213D" text-anchor="middle">Σ</text>
+<text x="550" y="96" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">the router's steps 2–5:</text>
+<text x="550" y="111" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">hash · kind · look up · add,</text>
+<text x="550" y="126" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">in software, with the</text>
+<text x="550" y="141" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">current (changing) table</text>
+<text x="550" y="158" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="start">→ 1 record per connection</text>
+<path d="M710 111.0 H726" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="729" y="50" width="216" height="122" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="746" cy="67" r="11" fill="#14213D"/>
+<text x="746" y="71.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="763" y="72" font-family="Carlito" font-size="14" font-weight="700" fill="#14213D" text-anchor="start">Guess and compare</text>
+<path d="M742.04 108.4 L758.0 106.3" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 108.4 L758.0 115.96000000000001" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 108.4 L758.0 126.03999999999999" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 108.4 L758.0 135.7" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 121.0 L758.0 106.3" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 121.0 L758.0 115.96000000000001" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 121.0 L758.0 126.03999999999999" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 121.0 L758.0 135.7" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 133.6 L758.0 106.3" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 133.6 L758.0 115.96000000000001" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 133.6 L758.0 126.03999999999999" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M742.04 133.6 L758.0 135.7" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M758.0 106.3 L773.96 121.0" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M758.0 115.96000000000001 L773.96 121.0" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M758.0 126.03999999999999 L773.96 121.0" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M758.0 135.7 L773.96 121.0" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="742.04" cy="108.4" r="3.15" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="742.04" cy="121.0" r="3.15" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="742.04" cy="133.6" r="3.15" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="758.0" cy="106.3" r="3.15" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="758.0" cy="115.96000000000001" r="3.15" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="758.0" cy="126.03999999999999" r="3.15" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="758.0" cy="135.7" r="3.15" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="773.96" cy="121.0" r="3.15" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<text x="787" y="96" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">detector scores each</text>
+<text x="787" y="111" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">record (0–100%), then</text>
+<text x="787" y="126" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">compares with its label</text>
+<text x="787" y="141" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">→ error</text>
+<text x="787" y="158" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="start">40% but label attack → ✗</text>
+<path d="M947 111.0 H963" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="966" y="50" width="216" height="122" rx="7" fill="#FBE5DF" stroke="#C8553D" stroke-width="1.5"/>
+<circle cx="983" cy="67" r="11" fill="#C8553D"/>
+<text x="983" y="71.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="1000" y="72" font-family="Carlito" font-size="14" font-weight="700" fill="#C8553D" text-anchor="start">Adjust, repeat, freeze</text>
+<path d="M987.2 118.0 V111.2 A8.8 8.8 0 0 1 1004.8 111.2 V118.0" fill="none" stroke="#C8553D" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="982.0" y="118.0" width="28.0" height="20.0" rx="3" fill="#FBE5DF" stroke="#C8553D" stroke-width="1.4"/>
+<circle cx="996.0" cy="127.2" r="2.8000000000000003" fill="#C8553D"/>
+<text x="1024" y="96" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">change all numbers a little</text>
+<text x="1024" y="111" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">to reduce the error; repeat</text>
+<text x="1024" y="126" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">until it stops falling,</text>
+<text x="1024" y="141" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="start">then freeze</text>
+<text x="1024" y="158" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="start">SYN: 9, 0, 0, 1, 0, 0, 0, 0</text>
+<path d="M1006 172 V184 H600.0 V176" fill="none" stroke="#C8553D" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ahc)"/>
+<text x="803.0" y="199" font-family="Carlito" font-size="12.5" font-weight="700" fill="#C8553D" text-anchor="middle">adjust the table and the detector a little, repeat thousands of times</text>
+<rect x="8" y="264" width="784" height="300" rx="8" fill="#FDF6F3" stroke="#C8553D" stroke-width="1.4"/>
+<rect x="8" y="264" width="784" height="32" rx="6" fill="#C8553D" stroke="#C8553D" stroke-width="1"/>
+<rect x="8" y="284" width="784" height="12" fill="#C8553D"/>
+<path d="M18 273.8 V281.6 A15.0 4.8 0 0 0 48 281.6 V273.8" fill="#F3B9A9" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+<ellipse cx="33.0" cy="273.8" rx="15.0" ry="4.8" fill="#FBE5DF" stroke="#fff" stroke-width="1.3"/>
+<path d="M35.4 274.30400000000003 L43.2 275.90000000000003" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ahc)"/>
+<path d="M30.6 273.296 L22.799999999999997 271.7" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ahc)"/>
+<path d="M34.32 272.93600000000004 L38.61 270.2" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ahc)"/>
+<path d="M31.68 274.664 L27.39 277.40000000000003" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ahc)"/>
+<text x="58" y="286" font-family="Carlito" font-size="15" font-weight="700" fill="#fff" text-anchor="start">PHASE 2 · ROUTER</text>
+<text x="208" y="285" font-family="Carlito" font-size="12.5" font-weight="400" fill="#fff" text-anchor="start" font-style="italic">live, every packet · packets forwarded unchanged · learns nothing</text>
+<rect x="18" y="304" width="142" height="148" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="33" cy="320" r="11" fill="#C8553D"/>
+<text x="33" y="324.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="48" y="325" font-family="Carlito" font-size="13.5" font-weight="700" fill="#14213D" text-anchor="start">Packet arrives</text>
+<rect x="73.0" y="336" width="32" height="22" rx="2" fill="#fff" stroke="#14213D" stroke-width="1.3"/>
+<path d="M73.0 336 L89.0 348.1 L105.0 336" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="89.0" y="376.0" font-family="Carlito" font-size="10.5" font-weight="400" fill="#5B6B7F" text-anchor="middle">sender (address : port)</text>
+<text x="89.0" y="390.2" font-family="Carlito" font-size="11.5" font-weight="700" fill="#14213D" text-anchor="middle">10.0.0.5 : 51000</text>
+<text x="89.0" y="404.4" font-family="Carlito" font-size="10.5" font-weight="400" fill="#5B6B7F" text-anchor="middle">receiver (address : port)</text>
+<text x="89.0" y="418.6" font-family="Carlito" font-size="11.5" font-weight="700" fill="#14213D" text-anchor="middle">93.184.216.34 : 443</text>
+<text x="89.0" y="432.8" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="middle">60 B · 2 ms · SYN</text>
+<text x="89.0" y="447.0" font-family="Carlito" font-size="10.5" font-weight="400" fill="#5B6B7F" text-anchor="middle" font-style="italic">(size · time · flag)</text>
+<path d="M161 378.0 H168" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="170" y="304" width="142" height="148" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="185" cy="320" r="11" fill="#C8553D"/>
+<text x="185" y="324.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="200" y="325" font-family="Carlito" font-size="13.5" font-weight="700" fill="#14213D" text-anchor="start">Hash → slot</text>
+<rect x="228.0" y="334" width="26" height="26" rx="6" fill="#fff" stroke="#C8553D" stroke-width="1.4"/>
+<text x="241.0" y="353.76" font-family="Carlito" font-size="18.72" font-weight="700" fill="#C8553D" text-anchor="middle">#</text>
+<text x="241.0" y="376.0" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">sender + receiver</text>
+<text x="241.0" y="390.2" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">(address : port)</text>
+<text x="241.0" y="404.4" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">→ CRC32 ÷ 1,000</text>
+<text x="241.0" y="418.6" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="middle">slot 57</text>
+<text x="241.0" y="432.8" font-family="Carlito" font-size="10.5" font-weight="400" fill="#5B6B7F" text-anchor="middle" font-style="italic">replies: same slot</text>
+<path d="M313 378.0 H320" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="322" y="304" width="142" height="148" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="337" cy="320" r="11" fill="#C8553D"/>
+<text x="337" y="324.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="352" y="325" font-family="Carlito" font-size="13.5" font-weight="700" fill="#14213D" text-anchor="start">Classify → kind</text>
+<path d="M373.0 336 H401.8 L413.0 347.0 L401.8 358 H373.0 Z" fill="#fff" stroke="#14213D" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="401.8" cy="347.0" r="2.2" fill="#14213D"/>
+<path d="M377.0 342.16 H395.0" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M377.0 347.0 H395.0" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M377.0 351.84 H395.0" fill="none" stroke="#14213D" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="393.0" y="376.0" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">size: 60 B → small</text>
+<text x="393.0" y="390.2" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">time: 2 ms → short</text>
+<text x="393.0" y="404.4" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">flag: SYN → SYN</text>
+<text x="393.0" y="418.6" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="middle">small · short · SYN</text>
+<text x="393.0" y="432.8" font-family="Carlito" font-size="10.5" font-weight="400" fill="#5B6B7F" text-anchor="middle" font-style="italic">= 1 of 18 kinds</text>
+<path d="M465 378.0 H472" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="474" y="304" width="142" height="148" rx="7" fill="#FBE5DF" stroke="#C8553D" stroke-width="1.5"/>
+<circle cx="489" cy="320" r="11" fill="#C8553D"/>
+<text x="489" y="324.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="504" y="325" font-family="Carlito" font-size="13.5" font-weight="700" fill="#C8553D" text-anchor="start">Look up</text>
+<rect x="527.0" y="334" width="36" height="26" rx="2" fill="#fff" stroke="#C8553D" stroke-width="1.3"/>
+<rect x="527.0" y="334.0" width="9.0" height="6.5" fill="#C8553D" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="536.0" y="334.0" width="9.0" height="6.5" fill="#C8553D" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="545.0" y="334.0" width="9.0" height="6.5" fill="#C8553D" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="554.0" y="334.0" width="9.0" height="6.5" fill="#C8553D" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="527.0" y="340.5" width="9.0" height="6.5" fill="#F6C3B5" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="536.0" y="340.5" width="9.0" height="6.5" fill="#F6C3B5" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="545.0" y="340.5" width="9.0" height="6.5" fill="#F6C3B5" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="554.0" y="340.5" width="9.0" height="6.5" fill="#F6C3B5" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="527.0" y="347.0" width="9.0" height="6.5" fill="#fff" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="536.0" y="347.0" width="9.0" height="6.5" fill="#fff" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="545.0" y="347.0" width="9.0" height="6.5" fill="#fff" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="554.0" y="347.0" width="9.0" height="6.5" fill="#fff" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="527.0" y="353.5" width="9.0" height="6.5" fill="#fff" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="536.0" y="353.5" width="9.0" height="6.5" fill="#fff" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="545.0" y="353.5" width="9.0" height="6.5" fill="#fff" stroke="#C8553D" stroke-width="0.7"/>
+<rect x="554.0" y="353.5" width="9.0" height="6.5" fill="#fff" stroke="#C8553D" stroke-width="0.7"/>
+<text x="545.0" y="376.0" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">the kind's row in the</text>
+<text x="545.0" y="390.2" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">frozen table:</text>
+<text x="545.0" y="404.4" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">small · short · SYN →</text>
+<text x="545.0" y="418.6" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="middle">9, 0, 0, 1, 0, 0, 0, 0</text>
+<path d="M617 378.0 H624" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="626" y="304" width="142" height="148" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="641" cy="320" r="11" fill="#C8553D"/>
+<text x="641" y="324.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="656" y="325" font-family="Carlito" font-size="13.5" font-weight="700" fill="#14213D" text-anchor="start">Add → record</text>
+<rect x="681.0" y="334.0" width="32" height="3.9000000000000004" rx="1.5" fill="#fff" stroke="#14213D" stroke-width="1"/>
+<rect x="681.0" y="339.4" width="32" height="3.9000000000000004" rx="1.5" fill="#fff" stroke="#14213D" stroke-width="1"/>
+<rect x="681.0" y="344.8" width="32" height="3.9000000000000004" rx="1.5" fill="#C8553D" stroke="#14213D" stroke-width="1"/>
+<rect x="681.0" y="350.2" width="32" height="3.9000000000000004" rx="1.5" fill="#fff" stroke="#14213D" stroke-width="1"/>
+<rect x="681.0" y="355.6" width="32" height="3.9000000000000004" rx="1.5" fill="#fff" stroke="#14213D" stroke-width="1"/>
+<text x="697.0" y="376.0" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">slot 57's record</text>
+<text x="697.0" y="390.2" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">+ the row, count + 1</text>
+<text x="697.0" y="404.4" font-family="Carlito" font-size="11.5" font-weight="700" fill="#C8553D" text-anchor="middle">9, 0, 0, 1, 0, 0, 0, 0</text>
+<text x="697.0" y="418.6" font-family="Carlito" font-size="10.5" font-weight="400" fill="#5B6B7F" text-anchor="middle" font-style="italic">count 1</text>
+<path d="M697.0 452 V463 H89.0 V456" fill="none" stroke="#14213D" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="393.0" y="477" font-family="Carlito" font-size="12.5" font-weight="700" fill="#14213D" text-anchor="middle">repeat steps 1–5 for every packet  ·  steps 2–5 = the encoding, same as training step 3</text>
+<rect x="18" y="484" width="764" height="71" rx="7" fill="#fff" stroke="#14213D" stroke-width="1.2"/>
+<circle cx="33" cy="501" r="11" fill="#C8553D"/>
+<text x="33" y="505.5" font-family="Carlito" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<circle cx="59.0" cy="501.0" r="10.0" fill="#fff" stroke="#14213D" stroke-width="1.6"/>
+<path d="M59.0 494.4 V501.0 L63.84 503.64" fill="none" stroke="#14213D" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="78" y="506" font-family="Carlito" font-size="13.5" font-weight="700" fill="#14213D" text-anchor="start">Every 5 s: send all records to the collector, then empty the slots</text>
+<text x="78" y="525" font-family="Carlito" font-size="12" font-weight="400" fill="#5B6B7F" text-anchor="start" font-style="italic">attacker, new port per SYN:</text>
+<text x="240" y="525" font-family="Carlito" font-size="12" font-weight="700" fill="#C8553D" text-anchor="start">500 × 9, 0, 0, 1, 0, 0, 0, 0 · count 1 → 93.184.216.34</text>
+<text x="78" y="542" font-family="Carlito" font-size="12" font-weight="400" fill="#5B6B7F" text-anchor="start" font-style="italic">web visit:</text>
+<text x="240" y="542" font-family="Carlito" font-size="12" font-weight="700" fill="#14213D" text-anchor="start">1 × 9, 50, 245, 1, 100, 49, 0, 0 · count 100 → 142.250.1.1</text>
+<text x="772" y="506" font-family="Carlito" font-size="12" font-weight="700" fill="#2E7D32" text-anchor="end">every packet counted</text>
+<rect x="808" y="264" width="384" height="300" rx="8" fill="#F2F8F9" stroke="#2A7F8E" stroke-width="1.4"/>
+<rect x="808" y="264" width="384" height="32" rx="6" fill="#2A7F8E" stroke="#2A7F8E" stroke-width="1"/>
+<rect x="808" y="284" width="384" height="12" fill="#2A7F8E"/>
+<rect x="824" y="268" width="20" height="28" rx="2" fill="#D5EBEE" stroke="#fff" stroke-width="1.3"/>
+<rect x="827" y="272.0" width="14" height="5.333333333333333" rx="1" fill="#fff" stroke="#fff" stroke-width="0.8"/>
+<circle cx="837" cy="274.6666666666667" r="1.6" fill="#2E7D32"/>
+<rect x="827" y="279.3333333333333" width="14" height="5.333333333333333" rx="1" fill="#fff" stroke="#fff" stroke-width="0.8"/>
+<circle cx="837" cy="282.0" r="1.6" fill="#2E7D32"/>
+<rect x="827" y="286.6666666666667" width="14" height="5.333333333333333" rx="1" fill="#fff" stroke="#fff" stroke-width="0.8"/>
+<circle cx="837" cy="289.33333333333337" r="1.6" fill="#2E7D32"/>
+<text x="858" y="286" font-family="Carlito" font-size="15" font-weight="700" fill="#fff" text-anchor="start">PHASE 3 · COLLECTOR</text>
+<text x="1180" y="285" font-family="Carlito" font-size="12.5" font-weight="400" fill="#fff" text-anchor="end" font-style="italic">a server · live, every 5 s</text>
+<rect x="818" y="306" width="364" height="52" rx="6" fill="#fff" stroke="#D9D6CC" stroke-width="1"/>
+<rect x="830" y="321.5" width="24.0" height="10.200000000000001" rx="2" fill="#fff" stroke="#2A7F8E" stroke-width="1.1"/>
+<path d="M833.0 326.6 H848.0" fill="none" stroke="#2A7F8E" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="833" y="328.1" width="24.0" height="10.200000000000001" rx="2" fill="#fff" stroke="#2A7F8E" stroke-width="1.1"/>
+<path d="M836.0 333.20000000000005 H851.0" fill="none" stroke="#2A7F8E" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="836" y="334.7" width="24.0" height="10.200000000000001" rx="2" fill="#fff" stroke="#2A7F8E" stroke-width="1.1"/>
+<path d="M839.0 339.8 H854.0" fill="none" stroke="#2A7F8E" stroke-width="0.9" stroke-linejoin="round"/>
+<text x="874" y="328" font-family="Carlito" font-size="14" font-weight="700" fill="#14213D" text-anchor="start">Records arrive</text>
+<text x="874" y="346" font-family="Carlito" font-size="12" font-weight="400" fill="#14213D" text-anchor="start">501 records: 500 from the attack + 1 web visit</text>
+<path d="M1000 358 V371" fill="none" stroke="#2A7F8E" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#aht)"/>
+<rect x="818" y="374" width="364" height="104" rx="8" fill="#E3F1F2" stroke="#2A7F8E" stroke-width="2"/>
+<path d="M836.72 407.2 L858.0 404.4" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 407.2 L858.0 417.28" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 407.2 L858.0 430.72" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 407.2 L858.0 443.6" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 424.0 L858.0 404.4" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 424.0 L858.0 417.28" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 424.0 L858.0 430.72" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 424.0 L858.0 443.6" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 440.8 L858.0 404.4" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 440.8 L858.0 417.28" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 440.8 L858.0 430.72" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M836.72 440.8 L858.0 443.6" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M858.0 404.4 L879.28 424.0" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M858.0 417.28 L879.28 424.0" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M858.0 430.72 L879.28 424.0" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M858.0 443.6 L879.28 424.0" fill="none" stroke="#2A7F8E" stroke-width="0.6" stroke-linejoin="round"/>
+<circle cx="836.72" cy="407.2" r="4.2" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="836.72" cy="424.0" r="4.2" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="836.72" cy="440.8" r="4.2" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="858.0" cy="404.4" r="4.2" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="858.0" cy="417.28" r="4.2" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="858.0" cy="430.72" r="4.2" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="858.0" cy="443.6" r="4.2" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<circle cx="879.28" cy="424.0" r="4.2" fill="#fff" stroke="#2A7F8E" stroke-width="1.3"/>
+<text x="902" y="408" font-family="Carlito" font-size="15.5" font-weight="700" fill="#2A7F8E" text-anchor="start">AI detector (frozen)</text>
+<text x="902" y="432" font-family="Carlito" font-size="12.5" font-weight="400" fill="#14213D" text-anchor="start">reads each record's numbers</text>
+<text x="902" y="454" font-family="Carlito" font-size="12.5" font-weight="700" fill="#14213D" text-anchor="start">→ decides: attack or normal</text>
+<path d="M906.5 478 V491" fill="none" stroke="#C8553D" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ahc)"/>
+<rect x="818" y="494" width="177" height="62" rx="7" fill="#FBE5DF" stroke="#C8553D" stroke-width="1.5"/>
+<text x="906.5" y="515" font-family="Carlito" font-size="14.5" font-weight="700" fill="#C8553D" text-anchor="middle">Attack</text>
+<text x="906.5" y="533" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">alert: 93.184.216.34 under</text>
+<text x="906.5" y="548" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">SYN flood from 10.0.0.5</text>
+<path d="M1093.5 478 V491" fill="none" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ahg)"/>
+<rect x="1005" y="494" width="177" height="62" rx="7" fill="#E8F3EA" stroke="#2E7D32" stroke-width="1.5"/>
+<text x="1093.5" y="515" font-family="Carlito" font-size="14.5" font-weight="700" fill="#2E7D32" text-anchor="middle">Normal</text>
+<text x="1093.5" y="533" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">the web visit</text>
+<text x="1093.5" y="548" font-family="Carlito" font-size="11.5" font-weight="400" fill="#14213D" text-anchor="middle">no alert</text>
+<path d="M782 519.5 H800 V332.0 H816" fill="none" stroke="#14213D" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M514 172 V261" fill="none" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="2 3" marker-end="url(#ah)"/>
+<text x="506" y="244" font-family="Carlito" font-size="12.5" font-weight="700" fill="#14213D" text-anchor="end" font-style="italic">same steps as router 2–5</text>
+<path d="M1066 172 V232 H545.0 V301" fill="none" stroke="#C8553D" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ahc)"/>
+<text x="805.5" y="227" font-family="Carlito" font-size="12.5" font-weight="700" fill="#C8553D" text-anchor="middle">frozen table → used in router step 4</text>
+<path d="M1152 172 V240 H1187 V426.0 H1184" fill="none" stroke="#C8553D" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#ahc)"/>
+<text x="1144" y="253" font-family="Carlito" font-size="12.5" font-weight="700" fill="#C8553D" text-anchor="end">frozen detector → the collector's AI detector</text>
+</svg>

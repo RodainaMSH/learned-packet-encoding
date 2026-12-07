@@ -1,0 +1,4 @@
+Report size (both methods),Today's method: how,Today's method: attacks caught (out of 100),Our method: how,Our method: attacks caught (out of 100)
+"2,378 bytes per 5 s",keeps 1 packet in 10 -> 53 record(s),49,uses ALL packets -> 49 shared summaries,94
+372 bytes per 5 s,keeps 1 packet in 100 -> 8 record(s),10,uses ALL packets -> 8 shared summaries,86
+46 bytes per 5 s,keeps 1 packet in 1000 -> 1 record(s),1,uses ALL packets -> 1 shared summary,77

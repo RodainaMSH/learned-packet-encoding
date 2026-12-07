@@ -1,0 +1,237 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext,newtxmath}
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+
+\begin{document}
+
+\title{Beyond 1-in-$N$: A Learned Packet Encoding\\for Attack Detection from Router Telemetry}
+
+\author{
+\IEEEauthorblockN{Youssef Araby}
+\IEEEauthorblockA{\textit{Nile University}}
+\and
+\IEEEauthorblockN{Rodaina Hebishy}
+\IEEEauthorblockA{\textit{Nile University}}
+}
+
+\maketitle
+
+\begin{abstract}
+Flow telemetry exported by routers is the primary input of machine-learning-based network intrusion detection systems (NIDS) at the collector. To remain within memory and export budgets, routers apply 1-in-$N$ packet sampling, so that most packets never contribute to the exported records. Prior work has shown that sampling markedly degrades the accuracy of learned detectors, and the proposed remedies either retain sampling, leaving the discarded information unrecoverable, or replace it with hand-designed sketches that are neither optimised for detection nor evaluated against sampled telemetry. We propose a \emph{learned packet encoding} in which every packet updates a fixed-size per-flow record at the router through a lookup table of packet-type embeddings, and in which this table is trained jointly with the downstream detector. The resulting report occupies the same export budget as sampled telemetry while every packet contributes to it, and the representation is optimised for the detection task rather than chosen a priori. We formalise the encoding as a sum-pooled set encoder over typed packets, describe its training, deployment and cost, and define an evaluation protocol on CIC-IDS2017, CSE-CIC-IDS2018 and UNSW-NB15 that compares it with 1-in-$N$ sampling and with a hand-designed sketch under equal export budgets. This paper presents the research design; experimental results are left to future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+network telemetry, packet sampling, intrusion detection, sketches, representation learning
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Network operators observe their traffic primarily through flow telemetry. Routers aggregate the packets that traverse them into per-flow records and periodically export these records to a collector using protocols such as NetFlow~\cite{rfc3954}, IPFIX~\cite{rfc7011} or sFlow~\cite{rfc3176}. Machine-learning-based network intrusion detection systems (NIDS) deployed at the collector consume these records and classify flows as malicious or benign. The detector therefore never observes the packets themselves; its input is entirely determined by what the router chooses to record.
+
+Maintaining per-packet state at line rate is expensive, and in practice routers apply packet sampling: only one packet in $N$, with $N$ typically between $10^2$ and $10^3$, updates the flow table, while all packets continue to be forwarded. Sampling reduces memory and export cost by roughly a factor of $N$, but it alters the data seen by the detector in three ways. First, short flows may not be sampled at all: the probability that a flow of $n$ packets is observed is $1-(1-1/N)^n$, which for $N=1000$ is approximately $0.10$ at $n=100$ and $0.01$ at $n=10$. Second, the records of observed flows are distorted: packet and byte counts are reduced by a factor of about $N$, inter-arrival times are inflated, and features such as the initial packets, packet-size distributions and TCP flags may be absent. Third, the statistical properties of the records depend on the sampling rate, which differs across routers and changes over time, so that a detector trained on unsampled data, or at one rate, is evaluated on a shifted distribution.
+
+The first two effects constitute \emph{information loss}, because the exported records contain strictly less information than the traffic. The third is a \emph{distribution mismatch} between training and deployment. This distinction is central to our work. Mismatch can largely be addressed at the collector, for example by training on sampled data. Information loss cannot: once a packet has not been recorded, no collector-side model can recover it. Reducing information loss therefore requires changing what the router records.
+
+Existing work either quantifies the degradation caused by sampling~\cite{alikhanov2022sampling}, mitigates it while retaining sampling~\cite{kopmann2023sampling,niknami2024cyberande}, or replaces sampling with per-packet sketches whose content is designed by hand~\cite{sketchfeature2025,sketchvision2026}. To our knowledge, no approach provides a router report that accounts for every packet, fits the export budget of sampled telemetry, and is optimised for attack detection.
+
+We propose a \emph{learned packet encoding}. Each packet is mapped to one of a small number of packet types, each type is associated with a short vector of $d$ numbers stored in a table at the router, and the vector of every packet is added to the record of its flow. The table is learned jointly with the detector, so the content of the record is optimised for discriminating attacks from benign traffic. The record size is fixed and independent of the number of packets, which allows the export budget to be matched to that of 1-in-$N$ sampling. The contributions of this paper are:
+\begin{itemize}
+\item an analysis that separates the effects of sampling on learned detectors into information loss and distribution mismatch, and identifies the former as the part that collector-side methods cannot address;
+\item a learned, fixed-size, per-flow packet encoding that every packet updates with a table lookup and a vector addition, trained end-to-end with the detector;
+\item an evaluation protocol that compares the encoding with 1-in-$N$ sampling and with a hand-designed sketch under equal export budgets on three public datasets.
+\end{itemize}
+
+The remainder of the paper is organised as follows. Section~\ref{sec:related} reviews related work, Section~\ref{sec:gaps} identifies the research gaps, Section~\ref{sec:rq} states the research questions, Section~\ref{sec:framework} presents the proposed framework, and Section~\ref{sec:eval} defines the evaluation criteria.
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+%=====================================================================
+
+We organise related work by how it treats sampling: studies that measure its effect, methods that mitigate it while retaining it, and methods that replace it with per-packet summaries. Table~\ref{tab:related} summarises the closest works.
+
+\subsection{Effect of sampling on learned detectors}
+Alikhanov et al.~\cite{alikhanov2022sampling} systematically evaluated the effect of four packet-sampling methods, at rates between 1:10 and 1:1000, on decision-tree, random-forest and CNN detectors trained on CSE-CIC-IDS2018. Detection performance decreased as the sampling rate decreased, with more malicious flows missed and more false alarms raised. The study establishes the problem but does not propose a remedy.
+
+\subsection{Mitigating sampling}
+Kopmann and Zitterbart~\cite{kopmann2023sampling} showed that the accuracy of a CNN-based DDoS detector trained on CAIDA and MAWI traffic drops from approximately 94\% to approximately 50\% at sampling rates below 1:25, and that rescaling sampled counts or training on multiple rates restores it. This addresses the distribution mismatch, but the unsampled packets remain unobserved. Niknami et al.~\cite{niknami2024cyberande} proposed Cyber-AnDe, in which a reinforcement-learning agent adapts the sampling rate of SDN switches to retain more attack traffic at bounded overhead. Adaptive sampling allocates the budget more effectively, yet the report is still derived from a subset of packets.
+
+\subsection{Per-packet sketches}
+A second line of work avoids sampling by maintaining compact per-flow summaries that every packet updates. SketchFeature~\cite{sketchfeature2025} computes histograms of packet sizes and inter-packet gaps per flow on a programmable switch and classifies them with a CNN at the collector; it is compared with other feature extractors at equal memory. The system of Mirnajafizadeh et al.~\cite{sketchvision2026}, referred to here as SketchVision, encodes packet timing into an image-like sketch using eBPF and detects slow, low-rate attacks with a diffusion model and a CNN. In both systems the summary is specified by the designer, and neither is evaluated against sampled telemetry under the same budget.
+
+\subsection{Learned in-network state}
+Brain-on-Switch~\cite{yan2024brain} maintains a learned per-flow state in the switch using a recurrent neural network and escalates uncertain flows to a transformer on a server. It improves packet-level macro-F1 over NetBeacon~\cite{zhou2023netbeacon} by 0.13 on average, but it targets traffic classification, includes a single botnet task, and is not compared with sampling. More generally, aggregating per-element embeddings by summation is a permutation-invariant set encoder~\cite{zaheer2017deepsets}; our encoding applies this principle to the packets of a flow under the constraints of router hardware.
+
+\begin{table*}[t]
+\centering
+\caption{Closest related work, ordered from measuring the effect of sampling, to mitigating it, to replacing it.}
+\label{tab:related}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{2.2cm} L{2.0cm} L{3.2cm} L{2.7cm} L{2.4cm} L{2.9cm}}
+\toprule
+\textbf{Approach} & \textbf{Architecture} & \textbf{Treatment of sampling} & \textbf{Data} & \textbf{Strength} & \textbf{Limitation}\\
+\midrule
+Alikhanov et al.~\cite{alikhanov2022sampling}, 2022 & Collector ML & Re-samples traces with four packet samplers at 1:10--1:1000 & CSE-CIC-IDS2018 & Broad coverage of rates and samplers & Quantifies degradation; no remedy\\
+Kopmann \& Zitterbart~\cite{kopmann2023sampling}, 2023 & Collector CNN & Rescales sampled counts or trains on multiple rates & CAIDA DDoS 2007; MAWI 2019 & Robust to rate changes & Retains sampling; lost information is not recovered\\
+Cyber-AnDe~\cite{niknami2024cyberande}, 2024 & SDN with RL agent & Adapts per-switch sampling rates & Simulation; SDN testbed & Budget-aware adaptive sampling & Report still built from a packet subset\\
+SketchFeature~\cite{sketchfeature2025}, 2025 & Switch sketch; collector CNN & No sampling; hand-designed size and gap histograms per flow & CAIDA background; covert channels, CIC-DDoS, ISCX botnet & Deployed on hardware & Hand-designed; not compared with sampling\\
+SketchVision~\cite{sketchvision2026}, 2026 & eBPF sketch; diffusion model and CNN & No sampling; hand-designed timing sketch & 19 low-rate attacks on MAWI background & Detects slow, low-rate attacks & Hand-designed; heavy model; not compared with sampling\\
+Brain-on-Switch~\cite{yan2024brain}, 2024 & In-switch RNN; server transformer & No sampling; learned per-flow state & ISCXVPN2016, Bot-IoT, CICIOT2022, PeerRush & Learned state in the data plane & Traffic classification; not compared with sampling\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+%=====================================================================
+\section{Identified Gaps}
+\label{sec:gaps}
+%=====================================================================
+
+The literature reviewed above leaves three gaps.
+
+\textbf{G1: Sampling-based remedies cannot recover lost information.} Methods that retain sampling~\cite{kopmann2023sampling,niknami2024cyberande} reduce the mismatch between training and deployment or allocate the sampling budget more effectively, but packets that are not sampled never contribute to the report. The information-loss component of the problem is therefore not addressed.
+
+\textbf{G2: Per-packet summaries are hand-designed.} Sketch-based approaches~\cite{sketchfeature2025,sketchvision2026} account for every packet, but the content of the summary is fixed by the designer and is not optimised for the detection task. The only learned per-flow state we identified~\cite{yan2024brain} targets traffic classification rather than attack detection.
+
+\textbf{G3: No comparison under equal export budgets.} None of the per-packet approaches is evaluated against sampled telemetry under the same export budget, which is the comparison that determines whether replacing sampling is worthwhile in practice.
+
+In summary, no existing method enables the router to report on every packet within the export budget of sampled telemetry while learning what to report for attack detection.
+
+%=====================================================================
+\section{Research Questions}
+\label{sec:rq}
+%=====================================================================
+
+The gaps lead to two research questions, each with a testable hypothesis.
+
+\textbf{\RQ{1}.} Under an equal export budget, does a fixed-size summary to which every packet contributes yield higher attack-detection performance than 1-in-$N$ packet sampling?
+
+\emph{H1:} At equal budget, per-packet summaries achieve higher recall at equal or lower false-alarm rate than sampled flow records, with the largest gains for short flows and at small budgets.
+
+\textbf{\RQ{2}.} Does a summary whose content is learned jointly with the detector outperform a hand-designed summary of the same size?
+
+\emph{H2:} At equal budget, the learned encoding achieves higher F1 than a hand-designed sketch, because its representation is optimised for separating malicious from benign flows.
+
+\RQ{1} addresses G1 and G3, and \RQ{2} addresses G2. \RQ{1} is a precondition for \RQ{2}: it establishes whether replacing sampling with per-packet summaries is beneficial, and \RQ{2} establishes whether learning the summary adds to this benefit.
+
+%=====================================================================
+\section{Proposed Framework}
+\label{sec:framework}
+%=====================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/framework.png}
+\caption{Overview of the proposed framework, illustrated on a SYN flood (10.0.0.5 $\rightarrow$ 93.184.216.34) and a benign web visit; numeric values are illustrative. Phase~1 (offline): flows from a labelled dataset are encoded with the type table, scored by the detector and compared with their labels; the table and the detector are updated jointly until the loss stops decreasing, and are then frozen. Phase~2 (router): each packet is hashed to the slot of its flow, assigned one of 18 types (size $\times$ time $\times$ flag), and the vector of its type is added to the flow record; records are exported every interval. Phase~3 (collector): the collector receives the records, and the frozen detector classifies each one as malicious or benign; malicious records raise an alert. Dashed arrows denote deployment of the frozen table and detector.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{System model}
+We consider a router that forwards all packets and, at the end of every export interval, sends telemetry records to a collector. The router has a limited number of record slots $S$ and a limited export budget, measured in bytes per interval. A detector at the collector classifies each exported record as malicious or benign. We assume that, for every packet, the router can compute a hash over header fields, perform one table lookup, and perform a small fixed number of integer additions; these operations are supported by current programmable data planes~\cite{yan2024brain,zhou2023netbeacon}. Fig.~\ref{fig:framework} shows the three phases of the framework.
+
+\subsection{Problem statement}
+Each packet carries two kinds of information. Its \emph{flow key} (source and destination addresses and ports) identifies the flow to which it belongs, and its \emph{header features} (size, time since the previous packet of the same flow, and TCP flags) describe the packet itself. A flow is the set of packets that share a key within an interval; in the training data each flow is labelled as malicious or benign.
+
+The router turns each flow into a record, and the detector turns each record into an attack score. Under 1-in-$N$ sampling, the record is computed from the sampled packets only. Our goal is to choose how the router builds the record, and to train the detector, so that detection performance is maximised under two constraints: the exported records must not exceed the export budget of the corresponding sampled report, and the router must process every packet with a constant, small number of operations.
+
+\subsection{Learned packet encoding}
+\paragraph{Packet types} Each packet is assigned one of a small number of types according to its header features. In our design, packet size is divided into three classes (small, medium, large), the time since the previous packet of the flow into two (short, long), and the TCP flag into three (SYN, ACK, other), giving $3\times2\times3=18$ packet types. The class boundaries are derived from the training data.
+
+\paragraph{Type table} A table $E$ stores one vector of $d$ numbers for each packet type ($d=8$ by default). The table is the only learned component deployed at the router, and it is small: 18 rows of 8 numbers in the default configuration.
+
+\paragraph{Flow records} The record of a flow consists of $d$ numbers and a packet count. Every packet adds the vector of its type to the record of its flow and increases the count by one, so that
+\begin{equation}
+\text{record}(F)=\sum_{p\in F}E[\text{type}(p)].
+\label{eq:record}
+\end{equation}
+Because the record is a sum, its size does not depend on the number of packets, it can be updated incrementally, and it does not depend on packet order. In machine-learning terms, this is a sum-pooled set encoder~\cite{zaheer2017deepsets} over the packets of a flow.
+
+\paragraph{Slot assignment} The record of a flow is stored in a slot chosen by hashing its flow key (for example with CRC32) and taking the remainder after division by the number of slots $S$. The two endpoints are put in a fixed order before hashing, so that both directions of a connection map to the same slot. When $S$ is small, different flows may share a slot; such collisions are reproduced during training so that the detector learns to tolerate them. Algorithm~\ref{alg:router} summarises the per-packet procedure.
+
+\begin{algorithm}[t]
+\caption{Per-packet update at the router}
+\label{alg:router}
+\begin{algorithmic}[1]
+\For{each packet}
+  \State find the slot of its flow by hashing the flow key
+  \State determine its type from size, time gap and flag
+  \State look up the vector of that type in the table $E$
+  \State add the vector to the slot's record; add 1 to the count
+  \State forward the packet unchanged
+\EndFor
+\State at the end of each interval: export all non-empty records with their flow keys, then reset them
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Phase 1: joint training}
+The table $E$ and the detector are trained together on labelled flows. Records are computed in software from the packet traces with Algorithm~\ref{alg:router}, using the current table, and the detector produces an attack score for each record. The scores are compared with the labels using the binary cross-entropy loss. Because each record is a sum of table rows, the loss can be differentiated with respect to both the table and the detector, so both are updated by stochastic gradient descent. The table is initialised randomly. Benign and malicious flows are processed together, so training strengthens the table entries that separate the two classes and weakens those that would make benign flows resemble attacks. Training stops when the validation loss no longer improves. The table is then rounded to small integers, so that the router performs only integer additions, and the detector is fine-tuned on records produced by the rounded table. In addition to the neural detector, a small multilayer perceptron, we train Random Forest~\cite{breiman2001rf} and XGBoost~\cite{chen2016xgboost} classifiers on the final records to assess whether the benefit of the encoding depends on the detector family.
+
+\subsection{Phases 2 and 3: router and collector}
+After training, the table is deployed to the router and the detector to the collector. The router executes Algorithm~\ref{alg:router} for every packet. For each record, the collector also computes the number of records addressed to the same receiver in the interval. The detector is applied to the numeric part of each record (the $d$ numbers and the packet count) together with this receiver count, and the collector reports the flow identified by the record's flow key as malicious if the score exceeds a threshold. The default threshold is 0.5, which corresponds to choosing the more probable class; operators may adjust it to trade missed detections against false alarms.
+
+As an illustration, a benign web session contains one SYN followed by many ACK packets of different sizes, so its record mixes several rows of $E$. If a SYN flood reused a single flow key, its record would be a large multiple of the SYN row. In practice, attackers vary the source port and often spoof the source address, so each SYN forms its own single-packet flow. Each such record resembles the start of a benign connection, and the attack becomes visible only through the large number of such records addressed to the same receiver, which the receiver count exposes. The same holds for port scans and distributed denial-of-service attacks. This case also illustrates the cost of sampling: at 1-in-$N$ sampling, each single-packet flow is observed with probability $1/N$, whereas with the proposed encoding every such flow produces a record.
+
+\subsection{Cost}
+For each packet, the router computes one hash, one type, one table lookup and $d+1$ integer additions, regardless of the length of the flow. Router memory consists of the table (18 rows of $d$ small integers) and $S$ records of $d+1$ counters. Each exported record contains the flow key and $d+1$ counters, so the report size is controlled by $S$ and $d$ and can be set to match the budget of a sampled report.
+
+%=====================================================================
+\section{Evaluation Criteria}
+\label{sec:eval}
+%=====================================================================
+
+All experiments replay recorded packet traces in software; the router and collector are emulated.
+
+\subsection{Datasets}
+We use CIC-IDS2017~\cite{sharafaldin2018cicids}, CSE-CIC-IDS2018~\cite{cicids2018} and UNSW-NB15~\cite{moustafa2015unsw}. All three provide raw packet captures and ground-truth labels produced by the dataset authors, who generated the attacks in controlled environments. Labels are attached to flows by matching flow keys and timestamps. We split each dataset temporally, training on earlier days and testing on later days, so that test flows are not observed during training.
+
+\subsection{Budget matching}
+For each dataset and sampling rate $N\in\{10,100,1000\}$, we measure the bytes per interval exported by 1-in-$N$ sampled IPFIX flow records and use this value as the budget $B_N$. For each $B_N$ and embedding dimension $d\in\{4,8,16\}$, the number of slots $S$ is chosen such that the encoded report does not exceed $B_N$. All compared methods are evaluated at identical budgets.
+
+\subsection{Compared methods}
+\begin{itemize}
+\item \textbf{Sampled flow records:} standard flow features computed from 1-in-$N$ sampled packets, representing current practice.
+\item \textbf{Hand-designed sketch:} per-flow records of the same size, in which the table $E$ is replaced by fixed size and inter-arrival histograms following the design of SketchFeature~\cite{sketchfeature2025}.
+\item \textbf{Learned encoding (proposed):} records of the same size computed with the learned table.
+\item \textbf{Unsampled flow records:} flow features computed from all packets without a budget constraint, used as an upper bound.
+\end{itemize}
+Each representation is evaluated with the neural detector, Random Forest and XGBoost.
+
+\subsection{Metrics}
+We report recall (detection rate), precision, F1 score and false-positive rate, computed per attack class and per budget, together with the area under the precision--recall curve to characterise performance independently of the threshold. Malicious flows that produce no record under sampling are counted as false negatives rather than excluded, since excluding them would overstate the performance of sampling. We additionally report exported bytes per interval and per-packet operations to verify that budgets are matched and that the router-side cost is constant.
+
+\subsection{Mapping to research questions}
+\RQ{1} is answered by comparing the learned encoding and the hand-designed sketch with sampled flow records at each budget $B_N$. \RQ{2} is answered by comparing the learned encoding with the hand-designed sketch at the same budgets. Ablations vary $d$, the number of packet types, and an order-aware variant in which the type of the preceding packet is also used to determine the packet type; statistical significance is assessed over repeated runs with different random seeds.
+
+\subsection{Threats to validity}
+\emph{Internal validity.} The learned encoding may perform comparably to the hand-designed sketch; in that case the study still answers \RQ{1}, and the negative result for \RQ{2} is reported. Summation discards packet order, which the order-aware variant partially recovers. Slot collisions at small budgets may affect accuracy; they are included in training and their effect is measured. Attacks spread over many flows are detectable only through the receiver count; we therefore evaluate the detector with and without it. \emph{External validity.} The datasets are generated in laboratory settings, in which attacks are often easy to detect with complete visibility; we therefore emphasise results at small budgets and per attack class. The study is conducted in emulation, and hardware feasibility is argued from the per-packet operation count rather than demonstrated on a device. \emph{Construct validity.} Our review of prior work prioritised the closest studies, and further in-network learning systems will be examined before implementation.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+Packet sampling keeps router telemetry within budget at the cost of excluding most packets from the exported records, and collector-side methods cannot recover the excluded information. We proposed a learned packet encoding that allocates the same export budget to all packets rather than to a sample, and that learns the content of the per-flow record jointly with the detector. The proposed evaluation determines whether this design improves attack detection over 1-in-$N$ sampling (\RQ{1}) and over a hand-designed sketch (\RQ{2}) under equal export budgets.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

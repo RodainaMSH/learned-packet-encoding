@@ -1,0 +1,14 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Recall}} & \multicolumn{3}{c}{\textbf{FPR}}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Detector} & \textbf{Repr.} & 10 & 100 & 1000 & 10 & 100 & 1000\\
+\midrule
+Random Forest & Sampled & 49 & 10 & 1 & 13 & 3 & 1\\
+ & Learned & 94 & 86 & 77 & 12 & 13 & 32\\
+Gradient boosting & Sampled & 52 & 10 & 1 & 16 & 4 & 1\\
+ & Learned & 98 & 93 & 77 & 20 & 40 & 33\\
+MLP & Sampled & 52 & 10 & 1 & 20 & 5 & 1\\
+ & Learned & 99 & 97 & 89 & 31 & 61 & 67\\
+\bottomrule
+\end{tabular}

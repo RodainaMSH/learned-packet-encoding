@@ -1,0 +1,27 @@
+# Dataset (about 9 GB): each person downloads it, see README
+experiment/data/
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Node packages (reinstall with npm install)
+node_modules/
+
+# Documents we do not share here: PDFs, slides, zips, spreadsheets
+*.pdf
+*.pptx
+*.zip
+*.xlsx
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+
+# macOS
+.DS_Store

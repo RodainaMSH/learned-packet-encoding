@@ -1,0 +1,21 @@
+STEP 3: label every packet
+
+Connections in packets file : 396,924
+  found in the label file   : 396,486 (99.9%)
+  with one label            : 376,179
+  with several labels       : 20,307 (time decides)
+
+Packets: 9,507,152
+  BENIGN     8,052,540  (84.70%)
+  Bot           12,853  ( 0.14%)
+  PortScan     320,934  ( 3.38%)
+  DDoS       1,120,347  (11.78%)
+  unknown          478  ( 0.01%)
+  uncertain    308,345  ( 3.24%)  (same connection, same minute, different labels)
+
+Sanity check: when do attack packets happen? (local time, CIC's schedule in brackets)
+  Bot       09:34 - 12:59   [10:02-11:02]
+  PortScan  13:05 - 15:23   [13:55-15:29]
+  DDoS      15:56 - 16:16   [15:56-16:16]
+
+Saved data/processed/labels.npz in 3 s

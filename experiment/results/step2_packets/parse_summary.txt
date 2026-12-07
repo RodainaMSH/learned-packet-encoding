@@ -1,0 +1,22 @@
+STEP 2: parse packets (keep WHO + WHAT KIND + WHEN)
+
+Packets in the file : 9,997,874
+Packets kept        : 9,507,152 (95.1%)
+  skipped, not IPv4    : 82,194
+  skipped, not TCP/UDP : 1,144
+  skipped, IP fragment : 196
+  skipped, too short   : 0
+  removed, recording copy (inside <-> inside): 399,755
+  removed, recording copy (with an outside end): 7,433
+
+TCP packets : 9,092,433
+UDP packets : 414,719
+Connections (canonical 5-tuple, both directions together): 396,924
+Packets per connection: median 2, mean 24.0, max 2,466,364
+
+WHAT KIND, quick look:
+  size (bytes): 10% <= 40, median 60, 90% <= 2960
+  gap (s)     : 10% <= 0.000019, median 0.000163, 90% <= 0.087
+  TCP flags (share of TCP packets): SYN 5.9%, ACK 95.8%, FIN 3.2%, RST 3.4%, PSH 12.7%, URG 0.0%
+
+Saved data/processed/packets.npz (314 MB) in 28 s

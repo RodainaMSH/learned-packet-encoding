@@ -1,0 +1,7 @@
+Report size,Method,How,Bot: caught of total -> out of 100,PortScan: caught of total -> out of 100,DDoS: caught of total -> out of 100,Average of the 3 (out of 100)
+"2,378 bytes per 5 s",Today's method,keeps 1 packet in 10,174 of 353 -> 49,"9,054 of 47,534 -> 19","6,517 of 8,387 -> 78",49
+"2,378 bytes per 5 s",Our method,"all packets, 49 shared summaries",296 of 353 -> 84,"47,176 of 47,534 -> 99","8,346 of 8,387 -> 100",94
+372 bytes per 5 s,Today's method,keeps 1 packet in 100,38 of 353 -> 11,"1,005 of 47,534 -> 2","1,547 of 8,387 -> 18",10
+372 bytes per 5 s,Our method,"all packets, 8 shared summaries",207 of 353 -> 59,"47,084 of 47,534 -> 99","8,326 of 8,387 -> 99",86
+46 bytes per 5 s,Today's method,keeps 1 packet in 1000,2 of 353 -> 1,"92 of 47,534 -> 0","163 of 8,387 -> 2",1
+46 bytes per 5 s,Our method,"all packets, 1 shared summary",119 of 353 -> 34,"47,187 of 47,534 -> 99","8,320 of 8,387 -> 99",77

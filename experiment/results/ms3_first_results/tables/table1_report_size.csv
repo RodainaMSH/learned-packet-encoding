@@ -1,0 +1,5 @@
+N,Today: records,Today: bytes,Ours 49 B: slots,Ours 49 B: bytes,Ours 18 B: slots,Ours 18 B: bytes
+1,170,"7,665 B",156,"7,644 B",425,"7,650 B"
+10,53,"2,378 B",49,"2,401 B",132,"2,376 B"
+100,8,372 B,8,392 B,20,360 B
+1000,1,46 B,1,49 B,2,36 B

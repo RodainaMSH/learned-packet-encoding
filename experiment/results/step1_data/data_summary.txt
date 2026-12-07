@@ -1,0 +1,43 @@
+STEP 1: data check (CIC-IDS2017, Friday 7 July 2017)
+
+1) Fingerprints (MD5) vs the ones CIC published
+  Friday-WorkingHours.pcap         7366c552425956e610bd69f57feb7e7a  OK
+  GeneratedLabelledFlows.zip       5ca3f8f69e3514950681615824149973  OK
+  -> both files are complete
+
+2) Packets file (pcap)
+  packets      : 9,997,874
+  traffic      : 8.51 GB on the wire
+  first packet : 2017-07-07 11:59:39 UTC
+  last packet  : 2017-07-07 20:02:41 UTC
+  duration     : 8.05 hours
+  format       : pcapng, link type 1 (1 = Ethernet)
+
+3) Labels file (one row per connection)
+  Friday-WorkingHours-Afternoon-DDos: 225,745 connections
+      DDoS         128,027
+      BENIGN        97,718
+  Friday-WorkingHours-Afternoon-PortScan: 286,467 connections
+      PortScan     158,930
+      BENIGN       127,537
+  Friday-WorkingHours-Morning: 191,033 connections
+      BENIGN       189,067
+      Bot            1,966
+
+  Whole Friday: 703,245 connections
+      BENIGN       414,322  ( 58.9%)
+      PortScan     158,930  ( 22.6%)
+      DDoS         128,027  ( 18.2%)
+      Bot            1,966  (  0.3%)
+
+  Attack connections: top source -> destination pairs
+      PortScan        172.16.0.1 -> 192.168.10.50    158,930
+      DDoS            172.16.0.1 -> 192.168.10.50    128,024
+      Bot          192.168.10.15 -> 205.174.165.73       371
+      Bot           192.168.10.8 -> 205.174.165.73       271
+      Bot           192.168.10.9 -> 205.174.165.73       226
+      Bot          192.168.10.14 -> 205.174.165.73       209
+      Bot         205.174.165.73 -> 192.168.10.15        209
+      Bot           192.168.10.5 -> 205.174.165.73       180
+
+(done in 18 s)
