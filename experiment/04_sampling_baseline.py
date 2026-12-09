@@ -15,7 +15,7 @@ What happens, for each N in 1 (no sampling, reference), 10, 100, 1000:
   4. LABEL    record = attack if any of its packets is an attack; records with an
               "uncertain" packet are left out
   5. DETECT   train 3 detectors on the same records, one after another:
-              Random Forest, Gradient Boosting (XGBoost-like), small neural network
+              Random Forest, XGBoost, small neural network
   6. SCORE    on test connections (30%, never seen in training):
               record level: precision, recall, F1 per class + macro F1
               connection level: of the attack connections, how many VANISHED
@@ -33,12 +33,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, precision_recall_fscore_support
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.utils.class_weight import compute_sample_weight
+from xgboost import XGBClassifier
 
 ROOT = Path(__file__).resolve().parent
 PROC = ROOT / "data" / "processed"
@@ -61,12 +62,33 @@ def say(text=""):
     lines.append(text)
 
 
+class XGBoost:
+    """XGBoost (gradient-boosted trees), as promised in MS2. Classes are re-numbered
+    0..k-1 for XGBoost (a class can be missing from a small training set) and mapped
+    back, so predict / predict_proba / classes_ work like the scikit-learn models."""
+
+    def __init__(self):
+        self.model = XGBClassifier(n_estimators=100, max_depth=6, learning_rate=0.1,
+                                   tree_method="hist", n_jobs=-1, random_state=SEED)
+
+    def fit(self, X, y):
+        self.classes_ = np.unique(y)
+        self.model.fit(X, np.searchsorted(self.classes_, y),
+                       sample_weight=compute_sample_weight("balanced", y))  # balanced, like the others
+        return self
+
+    def predict(self, X):
+        return self.classes_[self.model.predict(X)]
+
+    def predict_proba(self, X):
+        return self.model.predict_proba(X)
+
+
 def make_models():
     return {
         "RandomForest": RandomForestClassifier(
             n_estimators=100, class_weight="balanced", n_jobs=-1, random_state=SEED),
-        "GradBoosting": HistGradientBoostingClassifier(
-            class_weight="balanced", random_state=SEED),
+        "XGBoost": XGBoost(),
         "NeuralNet": make_pipeline(
             StandardScaler(),
             MLPClassifier(hidden_layer_sizes=(32, 16), early_stopping=True,

@@ -2,7 +2,8 @@
 numpy          # arrays of numbers (records, rows of the table)
 pandas         # tables: packets, connections, labels
 dpkt           # reads pcap files packet by packet
-scikit-learn   # Random Forest + metrics (recall, precision, F1)
+scikit-learn   # Random Forest, neural network + metrics (recall, precision, F1)
+xgboost        # XGBoost detector (Mac: also run `brew install libomp`)
 torch          # trains the code table + detector together (Phase 1)
 matplotlib     # graphs for the results
 tqdm           # progress bars for long loops

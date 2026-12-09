@@ -258,7 +258,7 @@ table([["Step", "What happens"],
                      "packets, bytes, SYN, ACK, FIN, RST, PSH, duration. Plus a 13-byte key (who). "
                      "Size: 13 + 8 × 4 = <b>45 bytes</b>"],
        ["4. Label", "A record is an attack if any of its packets is an attack"],
-       ["5. Detect", "Train 3 detectors on the training records: Random Forest (main), Gradient Boosting, "
+       ["5. Detect", "Train 3 detectors on the training records: Random Forest (main), XGBoost, "
                      "small neural network. They see the counters only, never addresses or ports, so they "
                      "cannot just memorise the attacker's address"],
        ["6. Score", "On the test connections (Part D)"]],
@@ -449,8 +449,8 @@ P("<b>06_results.py</b> reads the scores of step 4 and step 5 and draws one figu
   "<font color='#1d5fae'><b>our method on the right</b></font>, both on the same 0 to 100 scale. "
   "The same shade means the same report size in both charts: light ≈ 2,400 bytes, middle ≈ 380 bytes, "
   "dark ≈ 47 bytes every 5 s. Compare light with light, middle with middle, dark with dark.")
-story.append(Image(str(FIG / "simple_fig_all_metrics.png"), width=17 * cm, height=17 * cm * 1280 / 3200))
-P("Figure 1. All 5 metrics, Random Forest (main detector). File: simple_fig_all_metrics.png", "cap")
+story.append(Image(str(FIG / "simple_fig_all_metrics_random_forest.png"), width=17 * cm, height=17 * cm * 1280 / 3200))
+P("Figure 1. All 5 metrics, Random Forest (main detector). File: simple_fig_all_metrics_random_forest.png", "cap")
 rows = [["Metric", "Today: 1 in 10 / 100 / 1000", "Ours: 49 / 8 / 1 summaries", "Winner"]]
 rf = ALLM[ALLM.Detector == "Random Forest"]
 for mcol, win in [("Recall", "Ours, at every size"), ("Precision", "Ours, at every size"),
@@ -463,12 +463,12 @@ for mcol, win in [("Recall", "Ours, at every size"), ("Precision", "Ours, at eve
 table(rows, [2.6, 4.2, 4.2, 5.4], caption="The numbers on the bars of Figure 1 (out of 100).")
 story.append(PageBreak())
 H2("The other two detectors tell the same story")
-story.append(Image(str(FIG / "simple_fig_all_metrics_gradient_boosting.png"), width=15.5 * cm, height=15.5 * cm * 1280 / 3200))
-P("Figure 2. Gradient Boosting. File: simple_fig_all_metrics_gradient_boosting.png", "cap")
+story.append(Image(str(FIG / "simple_fig_all_metrics_xgboost.png"), width=15.5 * cm, height=15.5 * cm * 1280 / 3200))
+P("Figure 2. XGBoost. File: simple_fig_all_metrics_xgboost.png", "cap")
 story.append(Image(str(FIG / "simple_fig_all_metrics_neural_network.png"), width=15.5 * cm, height=15.5 * cm * 1280 / 3200))
 P("Figure 3. Neural network. File: simple_fig_all_metrics_neural_network.png", "cap")
 rows = [["Detector", "Ours: recall (49 / 8 / 1)", "Ours: false alarms (49 / 8 / 1)", "Today: recall (10 / 100 / 1000)"]]
-for d in ["Random Forest", "Gradient Boosting", "Neural network"]:
+for d in ["Random Forest", "XGBoost", "Neural network"]:
     x = ALLM[ALLM.Detector == d]
     rows.append([d, "/".join(str(v) for v in x[x.Method == "Our method"]["Recall"]),
                  "/".join(str(v) for v in x[x.Method == "Our method"]["False alarms"]),
@@ -510,7 +510,7 @@ bullets(["<b>The matched alarm bar was chosen on the test data</b>, which is sli
          "<b>Attacks are about half of the test connections</b> (56,274 of 113,859). In a real network attacks are much "
          "rarer, so precision would be lower for both methods.",
          "One day of one dataset. Other days and datasets are needed before a general claim.",
-         "Random Forest and Gradient Boosting often give scores of exactly 1.0 (fully sure). Ties make the "
+         "Random Forest often gives scores of exactly 1.0 (fully sure). Ties make the "
          "matched-bar comparison coarse (for example 18-byte summaries at 1 in 100 drop to 0)."])
 
 # ======================= PART G =======================

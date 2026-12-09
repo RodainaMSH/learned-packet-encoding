@@ -21,7 +21,11 @@ Not in the repo: the dataset (about 9 GB), the Python environment, PDFs, slides 
 
 ## 1. Set up Python (once)
 
-Python 3.10 or newer.
+Python 3.10 or newer. On a Mac, XGBoost also needs the OpenMP library first:
+
+```bash
+brew install libomp
+```
 
 ```bash
 cd experiment
@@ -51,7 +55,7 @@ experiment/data/raw/
 python 01_get_data.py          # checks the files, counts packets and connections
 python 02_parse_packets.py     # pcap -> packet table (data/processed/)
 python 03_label.py             # gives every packet its label (normal or attack type)
-python 04_sampling_baseline.py # today's method: keep 1 in N, then 3 detectors
+python 04_sampling_baseline.py # today's method: keep 1 in N, then 3 detectors (Random Forest, XGBoost, neural network)
 python 05_encoding.py          # our method: learned encoding, then 3 detectors
 python 06_results.py           # tables and figures in results/ms3_first_results/
 ```

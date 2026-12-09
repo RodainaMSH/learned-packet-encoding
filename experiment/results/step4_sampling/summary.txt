@@ -5,40 +5,40 @@ test connections for connection-level scores: BENIGN 57,585, Bot 353, PortScan 4
 
 --- N = 1: kept 9,507,152 packets -> 946,215 records (train 662,615, test 283,600); report = 170 records = 7.7 kB per 5 s
     test records per class: BENIGN 197,165, Bot 395, PortScan 47,751, DDoS 38,289
-    RandomForest macro F1 0.909 | F1 BENIGN 0.990 Bot 0.695 PortScan 0.997 DDoS 0.956 | caught conns: Bot 89.5% PortScan 100.0% DDoS 100.0% | false alarms 2.06% (4 s)
+    RandomForest macro F1 0.909 | F1 BENIGN 0.990 Bot 0.695 PortScan 0.997 DDoS 0.956 | caught conns: Bot 89.5% PortScan 100.0% DDoS 100.0% | false alarms 2.06% (5 s)
                  windows: attack windows flagged 92.4% (Bot 85.5% PortScan 94.7% DDoS 100.0%) | normal windows flagged 8.5%
                  MS2 metrics   connection: recall 0.999 precision 0.979 F1 0.989 false alarms 0.021 AUPRC 0.997  |  window: recall 0.924 precision 0.599 F1 0.727 false alarms 0.085 AUPRC 0.817
-    GradBoosting macro F1 0.892 | F1 BENIGN 0.989 Bot 0.626 PortScan 0.997 DDoS 0.957 | caught conns: Bot 99.7% PortScan 100.0% DDoS 100.0% | false alarms 2.30% (4 s)
-                 windows: attack windows flagged 98.2% (Bot 98.1% PortScan 95.5% DDoS 100.0%) | normal windows flagged 11.1%
-                 MS2 metrics   connection: recall 1.000 precision 0.977 F1 0.988 false alarms 0.023 AUPRC 0.999  |  window: recall 0.982 precision 0.549 F1 0.704 false alarms 0.111 AUPRC 0.951
+    XGBoost      macro F1 0.872 | F1 BENIGN 0.989 Bot 0.547 PortScan 0.997 DDoS 0.957 | caught conns: Bot 99.7% PortScan 100.0% DDoS 100.0% | false alarms 2.47% (3 s)
+                 windows: attack windows flagged 98.1% (Bot 98.4% PortScan 93.9% DDoS 100.0%) | normal windows flagged 13.1%
+                 MS2 metrics   connection: recall 1.000 precision 0.975 F1 0.987 false alarms 0.025 AUPRC 0.999  |  window: recall 0.981 precision 0.508 F1 0.669 false alarms 0.131 AUPRC 0.937
     NeuralNet    macro F1 0.839 | F1 BENIGN 0.988 Bot 0.415 PortScan 0.997 DDoS 0.956 | caught conns: Bot 99.7% PortScan 100.0% DDoS 100.0% | false alarms 3.58% (14 s)
                  windows: attack windows flagged 97.9% (Bot 98.1% PortScan 93.9% DDoS 100.0%) | normal windows flagged 16.8%
                  MS2 metrics   connection: recall 1.000 precision 0.965 F1 0.982 false alarms 0.036 AUPRC 0.994  |  window: recall 0.979 precision 0.445 F1 0.612 false alarms 0.168 AUPRC 0.933
     vanished attack conns (no packet sampled): Bot 0.0%, PortScan 0.0%, DDoS 0.0%
-    (23 s)
+    (22 s)
 
 --- N = 10: kept 950,606 packets -> 287,768 records (train 201,538, test 86,230); report = 53 records = 2.4 kB per 5 s
     test records per class: BENIGN 60,455, Bot 212, PortScan 9,133, DDoS 16,430
     RandomForest macro F1 0.624 | F1 BENIGN 0.886 Bot 0.050 PortScan 0.866 DDoS 0.694 | caught conns: Bot 49.3% PortScan 19.0% DDoS 77.7% | false alarms 13.39% (1 s)
                  windows: attack windows flagged 87.1% (Bot 77.5% PortScan 86.4% DDoS 100.0%) | normal windows flagged 56.5%
                  MS2 metrics   connection: recall 0.280 precision 0.671 F1 0.395 false alarms 0.134 AUPRC 0.613  |  window: recall 0.871 precision 0.175 F1 0.291 false alarms 0.565 AUPRC 0.503
-    GradBoosting macro F1 0.618 | F1 BENIGN 0.870 Bot 0.051 PortScan 0.866 DDoS 0.683 | caught conns: Bot 57.2% PortScan 19.0% DDoS 78.6% | false alarms 15.62% (3 s)
-                 windows: attack windows flagged 88.5% (Bot 80.4% PortScan 87.1% DDoS 100.0%) | normal windows flagged 59.4%
-                 MS2 metrics   connection: recall 0.282 precision 0.638 F1 0.391 false alarms 0.156 AUPRC 0.615  |  window: recall 0.885 precision 0.170 F1 0.286 false alarms 0.594 AUPRC 0.547
+    XGBoost      macro F1 0.612 | F1 BENIGN 0.871 Bot 0.045 PortScan 0.866 DDoS 0.666 | caught conns: Bot 56.7% PortScan 19.1% DDoS 78.7% | false alarms 15.52% (1 s)
+                 windows: attack windows flagged 88.2% (Bot 79.4% PortScan 87.9% DDoS 100.0%) | normal windows flagged 59.6%
+                 MS2 metrics   connection: recall 0.282 precision 0.640 F1 0.391 false alarms 0.155 AUPRC 0.615  |  window: recall 0.882 precision 0.169 F1 0.284 false alarms 0.596 AUPRC 0.529
     NeuralNet    macro F1 0.584 | F1 BENIGN 0.837 Bot 0.025 PortScan 0.810 DDoS 0.662 | caught conns: Bot 57.2% PortScan 19.1% DDoS 78.3% | false alarms 19.55% (7 s)
                  windows: attack windows flagged 89.9% (Bot 82.3% PortScan 89.4% DDoS 100.0%) | normal windows flagged 64.3%
                  MS2 metrics   connection: recall 0.281 precision 0.584 F1 0.380 false alarms 0.196 AUPRC 0.606  |  window: recall 0.899 precision 0.161 F1 0.274 false alarms 0.643 AUPRC 0.589
     vanished attack conns (no packet sampled): Bot 40.8%, PortScan 80.9%, DDoS 20.7%
-    (11 s)
+    (9 s)
 
 --- N = 100: kept 94,962 packets -> 44,994 records (train 31,500, test 13,494); report = 8 records = 0.4 kB per 5 s
     test records per class: BENIGN 10,009, Bot 40, PortScan 1,016, DDoS 2,429
     RandomForest macro F1 0.577 | F1 BENIGN 0.858 Bot 0.033 PortScan 0.838 DDoS 0.578 | caught conns: Bot 10.8% PortScan 2.1% DDoS 18.4% | false alarms 3.36% (0 s)
                  windows: attack windows flagged 60.9% (Bot 32.2% PortScan 59.8% DDoS 99.2%) | normal windows flagged 22.2%
                  MS2 metrics   connection: recall 0.046 precision 0.573 F1 0.085 false alarms 0.034 AUPRC 0.510  |  window: recall 0.609 precision 0.274 F1 0.378 false alarms 0.222 AUPRC 0.515
-    GradBoosting macro F1 0.573 | F1 BENIGN 0.849 Bot 0.031 PortScan 0.837 DDoS 0.574 | caught conns: Bot 10.8% PortScan 2.1% DDoS 18.5% | false alarms 3.58% (1 s)
-                 windows: attack windows flagged 61.3% (Bot 33.1% PortScan 59.8% DDoS 99.2%) | normal windows flagged 23.1%
-                 MS2 metrics   connection: recall 0.046 precision 0.557 F1 0.085 false alarms 0.036 AUPRC 0.510  |  window: recall 0.613 precision 0.267 F1 0.372 false alarms 0.231 AUPRC 0.526
+    XGBoost      macro F1 0.576 | F1 BENIGN 0.857 Bot 0.033 PortScan 0.839 DDoS 0.577 | caught conns: Bot 10.8% PortScan 2.1% DDoS 18.4% | false alarms 3.37% (1 s)
+                 windows: attack windows flagged 60.9% (Bot 32.2% PortScan 59.8% DDoS 99.2%) | normal windows flagged 22.3%
+                 MS2 metrics   connection: recall 0.046 precision 0.572 F1 0.085 false alarms 0.034 AUPRC 0.510  |  window: recall 0.609 precision 0.273 F1 0.377 false alarms 0.223 AUPRC 0.513
     NeuralNet    macro F1 0.516 | F1 BENIGN 0.787 Bot 0.014 PortScan 0.735 DDoS 0.529 | caught conns: Bot 9.3% PortScan 2.1% DDoS 18.3% | false alarms 4.96% (1 s)
                  windows: attack windows flagged 65.6% (Bot 40.5% PortScan 64.4% DDoS 99.2%) | normal windows flagged 31.8%
                  MS2 metrics   connection: recall 0.046 precision 0.474 F1 0.084 false alarms 0.050 AUPRC 0.507  |  window: recall 0.656 precision 0.221 F1 0.331 false alarms 0.318 AUPRC 0.511
@@ -50,13 +50,13 @@ test connections for connection-level scores: BENIGN 57,585, Bot 353, PortScan 4
     RandomForest macro F1 0.516 | F1 BENIGN 0.778 Bot 0.009 PortScan 0.809 DDoS 0.469 | caught conns: Bot 0.6% PortScan 0.2% DDoS 1.9% | false alarms 0.76% (0 s)
                  windows: attack windows flagged 35.0% (Bot 6.1% PortScan 34.8% DDoS 73.0%) | normal windows flagged 6.7%
                  MS2 metrics   connection: recall 0.005 precision 0.371 F1 0.009 false alarms 0.008 AUPRC 0.495  |  window: recall 0.350 precision 0.418 F1 0.381 false alarms 0.067 AUPRC 0.341
-    GradBoosting macro F1 0.514 | F1 BENIGN 0.773 Bot 0.009 PortScan 0.809 DDoS 0.464 | caught conns: Bot 0.6% PortScan 0.2% DDoS 1.9% | false alarms 0.77% (1 s)
-                 windows: attack windows flagged 35.3% (Bot 6.4% PortScan 35.6% DDoS 73.0%) | normal windows flagged 6.8%
-                 MS2 metrics   connection: recall 0.005 precision 0.366 F1 0.009 false alarms 0.008 AUPRC 0.495  |  window: recall 0.353 precision 0.417 F1 0.382 false alarms 0.068 AUPRC 0.339
+    XGBoost      macro F1 0.515 | F1 BENIGN 0.777 Bot 0.009 PortScan 0.809 DDoS 0.466 | caught conns: Bot 0.6% PortScan 0.2% DDoS 1.9% | false alarms 0.76% (0 s)
+                 windows: attack windows flagged 35.0% (Bot 6.1% PortScan 34.8% DDoS 73.0%) | normal windows flagged 6.7%
+                 MS2 metrics   connection: recall 0.005 precision 0.370 F1 0.009 false alarms 0.008 AUPRC 0.495  |  window: recall 0.350 precision 0.418 F1 0.381 false alarms 0.067 AUPRC 0.342
     NeuralNet    macro F1 0.415 | F1 BENIGN 0.655 Bot 0.000 PortScan 0.686 DDoS 0.320 | caught conns: Bot 0.6% PortScan 0.2% DDoS 1.7% | false alarms 1.08% (0 s)
                  windows: attack windows flagged 36.6% (Bot 8.7% PortScan 37.9% DDoS 72.6%) | normal windows flagged 9.5%
                  MS2 metrics   connection: recall 0.004 precision 0.276 F1 0.008 false alarms 0.011 AUPRC 0.495  |  window: recall 0.366 precision 0.346 F1 0.356 false alarms 0.095 AUPRC 0.316
     vanished attack conns (no packet sampled): Bot 99.4%, PortScan 99.8%, DDoS 98.1%
-    (2 s)
+    (1 s)
 
-total 37 s
+total 35 s

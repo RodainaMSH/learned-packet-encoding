@@ -16,9 +16,9 @@ Output: results/ms3_first_results/
   tables/simple_table_precision.csv        simple: precision, with its calculation
   tables/simple_table_all_metrics.csv      simple: all 5 metrics, all 3 detectors
   tables/simple_tables.md                  the simple tables together (Tables A-D)
-  figures/simple_fig_all_metrics.png                    all 5 metrics as bars, Random Forest
-  figures/simple_fig_all_metrics_gradient_boosting.png  the same, Gradient Boosting
-  figures/simple_fig_all_metrics_neural_network.png     the same, Neural network
+  figures/simple_fig_all_metrics_random_forest.png   all 5 metrics as bars, Random Forest
+  figures/simple_fig_all_metrics_xgboost.png         the same, XGBoost
+  figures/simple_fig_all_metrics_neural_network.png  the same, Neural network
 """
 from pathlib import Path
 
@@ -40,7 +40,7 @@ SIZE4 = pd.read_csv(STEP4 / "report_size.csv")
 SIZE5 = pd.read_csv(STEP5 / "slot_budget.csv")
 
 MAIN = "RandomForest"
-MODELS = {"RandomForest": "Random Forest", "GradBoosting": "Gradient Boosting",
+MODELS = {"RandomForest": "Random Forest", "XGBoost": "XGBoost",
           "NeuralNet": "Neural network"}
 ATTACKS = ["Bot", "PortScan", "DDoS"]
 TODAY, OURS49, OURS18 = "Today (1-in-N sampling)", "Ours, 49 B record", "Ours, 18 B record"
@@ -239,10 +239,12 @@ print(prec_calc.to_string(index=False))
 # F1: from the recall and precision shown (2 x P x R / (P + R)), so it can be checked by hand.
 # False alarms: normal connections wrongly flagged (lower is better).
 METRICS = ["Recall\n(attacks caught)", "Precision\n(correct alarms)", "F1\n(both together)",
-           "False alarms\n(lower = better)", "AUPRC\n(overall quality)"]
+           "False alarms\n(normal flagged)", "AUPRC\n(overall quality)"]
+BETTER = ["\u25b2 higher\n= better"] * 3 + ["\u25bc lower\n= better", "\u25b2 higher\n= better"]
+GOOD = "#2E7D32"
 SHADES = {TODAY: ["#f9b48a", "#f47230", "#a8430f"], OURS49: ["#93bdf2", "#257de0", "#12457f"]}
-FILES = {"RandomForest": "simple_fig_all_metrics.png",
-         "GradBoosting": "simple_fig_all_metrics_gradient_boosting.png",
+FILES = {"RandomForest": "simple_fig_all_metrics_random_forest.png",
+         "XGBoost": "simple_fig_all_metrics_xgboost.png",
          "NeuralNet": "simple_fig_all_metrics_neural_network.png"}
 
 
@@ -294,6 +296,9 @@ def bars_all_metrics(model, mname, filename):
                 ax.annotate(f"{v:.0f}", (x_, v), xytext=(0, 3), textcoords="offset points",
                             ha="center", fontsize=9, fontweight="bold", color=INK)
         ax.set_xticks(range(len(METRICS)), METRICS, fontsize=10)
+        for k, b in enumerate(BETTER):   # which way is better, under each metric
+            ax.text(k, -0.135, b, transform=ax.get_xaxis_transform(), ha="center", va="top",
+                    fontsize=10, fontweight="bold", color=GOOD, linespacing=1.0)
         ax.set_ylim(0, 112)
         ax.set_yticks([0, 25, 50, 75, 100])
         ax.grid(axis="y", color=GRID, lw=0.8)
@@ -308,10 +313,10 @@ def bars_all_metrics(model, mname, filename):
     axes[0].set_ylabel("Out of 100", fontsize=12)
     fig.text(0.995, 0.975, f"Detector: {mname}", ha="right", va="top", fontsize=13,
              fontweight="bold", color=INK)
-    fig.text(0.01, 0.01, "Same shade = same report size in both charts. Higher is better, "
-             "except false alarms. Recall and AUPRC: average of Bot, PortScan, DDoS (guessing "
+    fig.text(0.01, 0.01, "Same shade = same report size in both charts. \u25b2 higher is better for recall, "
+             "precision, F1, AUPRC; \u25bc lower is better for false alarms. Recall and AUPRC: average of Bot, PortScan, DDoS (guessing "
              f"would score AUPRC about 20). Detector: {mname}.", fontsize=9, color=INK2)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(FIGURES / filename)
     plt.close(fig)
 

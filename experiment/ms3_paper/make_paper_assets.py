@@ -32,7 +32,7 @@ INK, GREY, GRID = "#1a1a1a", "#555555", "#dddddd"
 SAMPLED = ["#E8937B", "#C8553D", "#7A2C1D"]
 LEARNED = ["#8FA8CC", "#4C6C9C", "#14213D"]
 ATT = ["Bot", "PortScan", "DDoS"]
-MODELS = {"RandomForest": "Random Forest", "GradBoosting": "Gradient boosting", "NeuralNet": "MLP"}
+MODELS = {"RandomForest": "Random Forest", "XGBoost": "XGBoost", "NeuralNet": "MLP"}
 
 S4 = pd.read_csv(RES / "step4_sampling" / "all_scores.csv")
 S5 = pd.read_csv(RES / "step5_encoding" / "all_scores.csv")
@@ -54,7 +54,8 @@ def metrics(r):
 
 
 # ---------------- figure: 5 metrics, Random Forest ----------------
-COLS = [("Recall", "Recall"), ("Precision", "Precision"), ("F1", "F1"), ("FPR", "FPR\n(lower is better)"), ("AUPRC", "AUPRC")]
+COLS = [("Recall", "Recall $\\uparrow$"), ("Precision", "Precision $\\uparrow$"), ("F1", "F1 $\\uparrow$"),
+        ("FPR", "FPR $\\downarrow$"), ("AUPRC", "AUPRC $\\uparrow$")]   # arrow: which way is better
 fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.55), sharey=True)
 for ax, method, shades, title, labels in [
         (axes[0], "sampled", SAMPLED, "(a) Sampled flow records",

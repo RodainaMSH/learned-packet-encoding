@@ -30,7 +30,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from sklearn.metrics import precision_recall_fscore_support
 
 ROOT = Path(__file__).resolve().parent
@@ -267,28 +268,34 @@ def features(H, T, two_bytes=False):
     return x.astype(np.float16).astype(np.float32) if two_bytes else x
 
 
-class Encoder(torch.nn.Module):
-    """The code table (learned) + a small neural network that reads the records."""
-
-    def __init__(self, table):
-        super().__init__()
-        self.table = torch.nn.Parameter(torch.tensor(table, dtype=torch.float32))
-        self.net = torch.nn.Sequential(
-            torch.nn.Linear(D + 1, 32), torch.nn.ReLU(),
-            torch.nn.Linear(32, 16), torch.nn.ReLU(),
-            torch.nn.Linear(16, 4))
-
-    def forward(self, H):
-        z = H @ self.table
-        x = torch.cat([torch.sign(z) * torch.log1p(z.abs()),
-                       torch.log1p(H.sum(1, keepdim=True))], 1)
-        return self.net(x)
-
-
-def train_table(H, y, seed=42):
+def train_table(H, y, H_test, seed=42):
     """Learn the table and the network together on TRAIN records only.
     Each round: guess the class of a batch of records, compare with the label,
-    nudge every table number and network weight to make the guess less wrong."""
+    nudge every table number and network weight to make the guess less wrong.
+    Returns the learned table, the loss per round, and the network's guesses on H_test.
+
+    Runs in its own helper process (see part5): PyTorch and XGBoost each bring their own
+    OpenMP library, and on a Mac the two crash when loaded in the same process."""
+    import torch
+    torch.set_num_threads(8)
+
+    class Encoder(torch.nn.Module):
+        """The code table (learned) + a small neural network that reads the records."""
+
+        def __init__(self, table):
+            super().__init__()
+            self.table = torch.nn.Parameter(torch.tensor(table, dtype=torch.float32))
+            self.net = torch.nn.Sequential(
+                torch.nn.Linear(D + 1, 32), torch.nn.ReLU(),
+                torch.nn.Linear(32, 16), torch.nn.ReLU(),
+                torch.nn.Linear(16, 4))
+
+        def forward(self, H):
+            z = H @ self.table
+            x = torch.cat([torch.sign(z) * torch.log1p(z.abs()),
+                           torch.log1p(H.sum(1, keepdim=True))], 1)
+            return self.net(x)
+
     torch.manual_seed(seed)
     model = Encoder(random_table(seed))
     Ht, yt = torch.tensor(H), torch.tensor(y, dtype=torch.long)
@@ -309,7 +316,9 @@ def train_table(H, y, seed=42):
             opt.step()
             total += loss.item() * len(b)
         history.append(total / len(yt))
-    return model, history
+    with torch.no_grad():   # first look: this same network on the test records
+        pred = model(torch.tensor(H_test)).argmax(1).numpy()
+    return model.table.detach().numpy().copy(), history, pred
 
 
 def part5(budget, built):
@@ -317,30 +326,28 @@ def part5(budget, built):
     say(f"  start: the random table from Part 3 | {EPOCHS} rounds over the data, "
         f"batches of {BATCH}, Adam lr {LR}, balanced classes")
     say()
-    torch.set_num_threads(8)
     tables, logs, rows = {}, [], []
+    helper = ProcessPoolExecutor(max_workers=1, mp_context=get_context("spawn"))
     for r in budget.itertuples():
         t0 = time.time()
         H, y, *_ = built[(r.S, "train")]
         ok = y >= 0
-        model, history = train_table(H[ok], y[ok])
-        T = model.table.detach().numpy().copy()
+        Ht, yt, *_ = built[(r.S, "test")]
+        okt = yt >= 0
+        T, history, pred = helper.submit(train_table, H[ok], y[ok], Ht[okt]).result()
         tables[r.S] = T                                     # FROZEN from here on
         logs += [{"S": r.S, "epoch": e + 1, "loss": v} for e, v in enumerate(history)]
         rows += [{"S": r.S, "kind": KIND_NAMES[k], **{f"n{j + 1}": T[k, j] for j in range(D)}}
                  for k in range(N_KINDS)]
 
         # first look: this same network on the TEST records
-        Ht, yt, *_ = built[(r.S, "test")]
-        okt = yt >= 0
-        with torch.no_grad():
-            pred = model(torch.tensor(Ht[okt])).argmax(1).numpy()
         f = precision_recall_fscore_support(yt[okt], pred, labels=[0, 1, 2, 3],
                                             zero_division=0)[2]
         say(f"  {r.record} N = {r.N:<5} S = {r.S:<4} loss {history[0]:.3f} -> {history[4]:.3f} -> "
             f"{history[-1]:.3f} (rounds 1, 5, {EPOCHS}) | first look on test: macro F1 "
             f"{f.mean():.3f} (" + " ".join(f"{NAMES[c]} {f[c]:.2f}" for c in range(4))
             + f") | {time.time() - t0:.0f} s")
+    helper.shutdown()
     say()
 
     S = int(budget.S.iloc[2])

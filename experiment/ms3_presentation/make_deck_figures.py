@@ -3,7 +3,7 @@
 Reads : ../results/ms3_first_results/tables/simple_table_all_metrics.csv
         ../results/step4_sampling/all_scores.csv
 Writes: figures/deck_fig_all_metrics_random_forest.png
-        figures/deck_fig_all_metrics_gradient_boosting.png
+        figures/deck_fig_all_metrics_xgboost.png
         figures/deck_fig_all_metrics_neural_network.png
         figures/deck_fig_vanished.png
 Run   : ../.venv/bin/python -I make_deck_figures.py   (from this folder)
@@ -36,8 +36,11 @@ BG, NAVY, GREY, GRID = "#F6F5EF", "#14213D", "#5B6B7F", "#D9D6CC"
 TODAY = ["#E8937B", "#C8553D", "#7A2C1D"]
 OURS = ["#8FA8CC", "#4C6C9C", "#14213D"]
 METRICS = [("Recall", "Recall\n(attacks\ncaught)"), ("Precision", "Precision\n(correct\nalarms)"),
-           ("F1", "F1\n(both\ntogether)"), ("False alarms", "False alarms\n(lower =\nbetter)"),
+           ("F1", "F1\n(both\ntogether)"), ("False alarms", "False alarms\n(normal\nflagged)"),
            ("AUPRC", "AUPRC\n(overall\nquality)")]
+# which way is better, printed in green under each metric
+BETTER = ["\u25b2 higher\n= better"] * 3 + ["\u25bc lower\n= better", "\u25b2 higher\n= better"]
+GOOD = "#2E7D32"
 
 ALLM = pd.read_csv(RES / "ms3_first_results" / "tables" / "simple_table_all_metrics.csv")
 
@@ -62,8 +65,14 @@ def bars(ax, values, shades, labels, legend_title):
         for x, v in zip(xs, vals):
             ax.text(x, v + 1.5, f"{v}", ha="center", va="bottom", fontsize=11.5, fontweight="bold", color=NAVY)
     ax.set_xticks(range(len(METRICS)))
-    ax.set_xticklabels([m[1] for m in METRICS], color=NAVY, fontsize=11.5)
-    leg = ax.legend(title=legend_title, loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=3,
+    ax.set_xticklabels([m[1] for m in METRICS], color=NAVY, fontsize=11)
+    for k, b in enumerate(BETTER):
+        ax.annotate(b, (k, 0), xycoords=("data", "axes fraction"), xytext=(0, -56),
+                    textcoords="offset points", ha="center", va="top", fontsize=11,
+                    fontweight="bold", color=GOOD, linespacing=1.0)
+    pos = ax.get_position()   # legend pinned to the bottom of the figure, under this chart
+    leg = ax.legend(title=legend_title, loc="lower center", bbox_to_anchor=((pos.x0 + pos.x1) / 2, 0.0),
+                    bbox_transform=ax.figure.transFigure, ncol=3,
                     frameon=False, fontsize=11, title_fontsize=11, handlelength=1.4, columnspacing=1.2)
     for t in leg.get_texts():
         t.set_color(NAVY)
@@ -74,7 +83,9 @@ def all_metrics(detector, filename):
     d = ALLM[ALLM.Detector == detector]
     t = d[d.Method == "Today's method"]
     o = d[d.Method == "Our method"]
-    fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.6), sharey=True, facecolor=BG)
+    fig, axes = plt.subplots(1, 2, figsize=(14.2, 5.9), sharey=True, facecolor=BG)
+    # fixed layout (no tight_layout): room at the bottom for labels, "better" lines and legend
+    fig.subplots_adjust(left=0.05, right=0.99, top=0.87, bottom=0.35, wspace=0.12)
     for ax in axes:
         style(ax)
     bars(axes[0], [list(t.iloc[i][[m[0] for m in METRICS]]) for i in range(3)], TODAY,
@@ -86,13 +97,14 @@ def all_metrics(detector, filename):
     axes[0].set_title("Today's method: keeps 1 packet in N", loc="left", color=NAVY, fontweight="bold", fontsize=15)
     axes[1].set_title("Our method: all packets, a few shared summaries", loc="left", color=NAVY,
                       fontweight="bold", fontsize=15)
-    fig.tight_layout(w_pad=2.5)
+    fig.suptitle(f"Detector: {detector}", x=0.99, y=0.97, ha="right", fontsize=15, fontweight="bold",
+                 color=NAVY)
     fig.savefig(FIG / filename, dpi=200, facecolor=BG, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
 
 
 all_metrics("Random Forest", "deck_fig_all_metrics_random_forest.png")
-all_metrics("Gradient Boosting", "deck_fig_all_metrics_gradient_boosting.png")
+all_metrics("XGBoost", "deck_fig_all_metrics_xgboost.png")
 all_metrics("Neural network", "deck_fig_all_metrics_neural_network.png")
 
 # ---- attack connections that never reach the detector (today's method) ----

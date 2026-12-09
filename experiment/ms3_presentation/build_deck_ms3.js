@@ -111,7 +111,7 @@ tbl(s, [["Setting", "Today's method", "Our method"],
   ["What is kept", "1 packet in N", "every packet"],
   ["One record", "45 B: key + 8 counters", "49 B: key + 8 learned numbers + count (also 18 B)"],
   ["Learning", "–", "small network 9→32→16→4, 20 rounds, Adam 0.01, then frozen"],
-  ["Detectors", "Random Forest (main), Gradient Boosting, neural network", "the same 3"],
+  ["Detectors", "Random Forest (main), XGBoost, neural network", "the same 3"],
   ["Metrics (MS2)", "recall, precision, F1, false alarms, AUPRC", "the same"]], [1.45, 2.15, 2.55], 3.25, 11.5, 0.44, M, 6.15);
 tbl(s, [["Size", "Today: bytes / 5 s", "Ours: bytes / 5 s"],
   ["Big", "1 in 10: 2,378", "49 summaries: 2,401"],
@@ -123,20 +123,20 @@ T(s, [red("3 sizes × 2 methods × 3 detectors = 18 runs"), { text: " (+ 6 refer
 
 // 5 Result 1: main figure
 s = slide("Result 1: same report size, far more attacks caught", "All 5 MS2 metrics, Random Forest; compare the same shade on both sides", "MS3 · First results",
-  "Left is today's method, right is ours; the same shade means the same report size. Look at recall, attacks caught out of 100: today 49, 10 and 1; ours 94, 86 and 77. Precision, F1 and AUPRC are also higher for ours. The one place we lose is false alarms with the tiniest report: 32 out of 100, because one summary mixes all connections.");
-pic(s, "deck_fig_all_metrics_random_forest.png", M, 1.9, W - 2 * M, 4.25);
+  "Left is today's method, right is ours; the same shade means the same report size. The green arrows under each metric say which way is better: higher for recall, precision, F1 and AUPRC, lower for false alarms. Look at recall, attacks caught out of 100: today 49, 10 and 1; ours 94, 86 and 77. Precision, F1 and AUPRC are also higher for ours. The one place we lose is false alarms with the tiniest report: 32 out of 100, because one summary mixes all connections.");
+pic(s, "deck_fig_all_metrics_random_forest.png", M, 1.84, W - 2 * M, 4.36);
 banner(s, "At 372 bytes every 5 s: today catches 10 of 100 attacks, ours 86. The cost: more false alarms with 1 summary (32 vs 1).", 6.25);
 
-// 6 Result 2: Gradient Boosting
-s = slide("Result 2: Gradient Boosting tells the same story", "Same figure, second detector", "MS3 · First results",
-  "With Gradient Boosting the picture is the same: today's method drops to 1 attack in 100 at the tiny size, ours stays at 77 or more. Gradient Boosting raises more false alarms with our report than Random Forest does: 20, 40 and 33 out of 100.");
-pic(s, "deck_fig_all_metrics_gradient_boosting.png", M, 1.9, W - 2 * M, 4.25);
-banner(s, "Recall: today 52 / 10 / 1, ours 98 / 93 / 77. But more false alarms than Random Forest: 20 / 40 / 33.", 6.25);
+// 6 Result 2: XGBoost
+s = slide("Result 2: XGBoost tells the same story", "Same figure, second detector (XGBoost, as planned in MS2)", "MS3 · First results",
+  "With XGBoost, the detector we planned in MS2, the picture is the same: today's method drops to 1 attack in 100 at the tiny size, ours still catches 83 or more. Green arrows under each metric show which way is better: higher for recall, precision, F1 and AUPRC, lower for false alarms. XGBoost raises more false alarms with our report than Random Forest does: 21, 41 and 50 out of 100.");
+pic(s, "deck_fig_all_metrics_xgboost.png", M, 1.84, W - 2 * M, 4.36);
+banner(s, "Recall: today 51 / 10 / 1, ours 98 / 94 / 83. But more false alarms than Random Forest: 21 / 41 / 50.", 6.25);
 
 // 7 Result 3: Neural network
 s = slide("Result 3: the neural network tells the same story", "Same figure, third detector", "MS3 · First results",
   "The small neural network catches the most attacks with our report, 99, 97 and 89 out of 100, but it also raises the most false alarms. Across the three detectors, Random Forest gives the best balance, so it is our main detector.");
-pic(s, "deck_fig_all_metrics_neural_network.png", M, 1.9, W - 2 * M, 4.25);
+pic(s, "deck_fig_all_metrics_neural_network.png", M, 1.84, W - 2 * M, 4.36);
 banner(s, "Catches the most (99 / 97 / 89) but the most false alarms (31 / 61 / 67): Random Forest is our main detector.", 6.25);
 
 // 8 Result 4: vanished

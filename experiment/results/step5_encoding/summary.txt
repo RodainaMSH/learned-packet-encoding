@@ -93,7 +93,7 @@ Uncertain packets are added to the sum but do not decide the label.
 PART 5: TRAIN  (code table + small neural network together, train records only)
   start: the random table from Part 3 | 20 rounds over the data, batches of 2048, Adam lr 0.01, balanced classes
 
-  49B N = 1     S = 156  loss 0.481 -> 0.223 -> 0.175 (rounds 1, 5, 20) | first look on test: macro F1 0.684 (BENIGN 0.97 Bot 0.11 PortScan 0.77 DDoS 0.89) | 3 s
+  49B N = 1     S = 156  loss 0.481 -> 0.223 -> 0.175 (rounds 1, 5, 20) | first look on test: macro F1 0.684 (BENIGN 0.97 Bot 0.11 PortScan 0.77 DDoS 0.89) | 4 s
   49B N = 10    S = 49   loss 0.489 -> 0.199 -> 0.150 (rounds 1, 5, 20) | first look on test: macro F1 0.716 (BENIGN 0.96 Bot 0.08 PortScan 0.88 DDoS 0.94) | 1 s
   49B N = 100   S = 8    loss 0.900 -> 0.408 -> 0.310 (rounds 1, 5, 20) | first look on test: macro F1 0.664 (BENIGN 0.90 Bot 0.10 PortScan 0.70 DDoS 0.96) | 0 s
   49B N = 1000  S = 1    loss 1.300 -> 0.816 -> 0.610 (rounds 1, 5, 20) | first look on test: macro F1 0.564 (BENIGN 0.72 Bot 0.17 PortScan 0.38 DDoS 0.98) | 0 s
@@ -122,9 +122,9 @@ PART 6: DETECT  (frozen table -> records -> the same 3 detectors as step 4)
     RandomForest macro F1 0.722 | F1 BENIGN 0.981 Bot 0.191 PortScan 0.814 DDoS 0.902 | caught conns: Bot 96.6% PortScan 99.4% DDoS 99.8% | false alarms 12.79% (3 s)
                  windows: attack windows flagged 97.4% (Bot 96.8% PortScan 93.9% DDoS 100.0%) | normal windows flagged 31.3%
                  MS2 metrics   connection: recall 0.995 precision 0.884 F1 0.936 false alarms 0.128 AUPRC 0.955  |  window: recall 0.974 precision 0.300 F1 0.459 false alarms 0.313 AUPRC 0.832
-    GradBoosting macro F1 0.716 | F1 BENIGN 0.978 Bot 0.178 PortScan 0.811 DDoS 0.895 | caught conns: Bot 98.3% PortScan 99.7% DDoS 99.9% | false alarms 15.13% (2 s)
-                 windows: attack windows flagged 97.8% (Bot 98.1% PortScan 93.2% DDoS 100.0%) | normal windows flagged 34.3%
-                 MS2 metrics   connection: recall 0.997 precision 0.866 F1 0.927 false alarms 0.151 AUPRC 0.977  |  window: recall 0.978 precision 0.282 F1 0.438 false alarms 0.343 AUPRC 0.871
+    XGBoost      macro F1 0.716 | F1 BENIGN 0.978 Bot 0.171 PortScan 0.819 DDoS 0.896 | caught conns: Bot 98.0% PortScan 99.7% DDoS 99.9% | false alarms 15.40% (2 s)
+                 windows: attack windows flagged 97.9% (Bot 98.4% PortScan 93.2% DDoS 100.0%) | normal windows flagged 34.6%
+                 MS2 metrics   connection: recall 0.997 precision 0.864 F1 0.925 false alarms 0.154 AUPRC 0.973  |  window: recall 0.979 precision 0.281 F1 0.436 false alarms 0.346 AUPRC 0.866
     NeuralNet    macro F1 0.697 | F1 BENIGN 0.969 Bot 0.114 PortScan 0.815 DDoS 0.890 | caught conns: Bot 98.9% PortScan 99.8% DDoS 99.9% | false alarms 21.30% (8 s)
                  windows: attack windows flagged 98.1% (Bot 98.4% PortScan 93.9% DDoS 100.0%) | normal windows flagged 42.9%
                  MS2 metrics   connection: recall 0.998 precision 0.821 F1 0.901 false alarms 0.213 AUPRC 0.975  |  window: recall 0.981 precision 0.239 F1 0.385 false alarms 0.429 AUPRC 0.760
@@ -134,9 +134,9 @@ PART 6: DETECT  (frozen table -> records -> the same 3 detectors as step 4)
     RandomForest macro F1 0.820 | F1 BENIGN 0.990 Bot 0.432 PortScan 0.915 DDoS 0.943 | caught conns: Bot 83.9% PortScan 99.2% DDoS 99.5% | false alarms 11.57% (2 s)
                  windows: attack windows flagged 92.2% (Bot 87.8% PortScan 88.6% DDoS 100.0%) | normal windows flagged 11.4%
                  MS2 metrics   connection: recall 0.992 precision 0.893 F1 0.940 false alarms 0.116 AUPRC 0.935  |  window: recall 0.922 precision 0.526 F1 0.670 false alarms 0.114 AUPRC 0.847
-    GradBoosting macro F1 0.760 | F1 BENIGN 0.983 Bot 0.223 PortScan 0.884 DDoS 0.949 | caught conns: Bot 93.8% PortScan 99.8% DDoS 99.8% | false alarms 20.01% (3 s)
-                 windows: attack windows flagged 97.4% (Bot 96.5% PortScan 94.7% DDoS 100.0%) | normal windows flagged 24.4%
-                 MS2 metrics   connection: recall 0.998 precision 0.830 F1 0.906 false alarms 0.200 AUPRC 0.969  |  window: recall 0.974 precision 0.354 F1 0.519 false alarms 0.244 AUPRC 0.853
+    XGBoost      macro F1 0.754 | F1 BENIGN 0.982 Bot 0.195 PortScan 0.888 DDoS 0.950 | caught conns: Bot 93.8% PortScan 99.8% DDoS 99.9% | false alarms 21.38% (1 s)
+                 windows: attack windows flagged 97.4% (Bot 96.8% PortScan 93.9% DDoS 100.0%) | normal windows flagged 25.7%
+                 MS2 metrics   connection: recall 0.998 precision 0.820 F1 0.900 false alarms 0.214 AUPRC 0.953  |  window: recall 0.974 precision 0.342 F1 0.507 false alarms 0.257 AUPRC 0.832
     NeuralNet    macro F1 0.705 | F1 BENIGN 0.968 Bot 0.125 PortScan 0.786 DDoS 0.942 | caught conns: Bot 97.2% PortScan 99.9% DDoS 99.9% | false alarms 30.73% (5 s)
                  windows: attack windows flagged 98.2% (Bot 98.4% PortScan 94.7% DDoS 100.0%) | normal windows flagged 36.2%
                  MS2 metrics   connection: recall 0.999 precision 0.761 F1 0.864 false alarms 0.307 AUPRC 0.971  |  window: recall 0.982 precision 0.272 F1 0.426 false alarms 0.362 AUPRC 0.787
@@ -146,9 +146,9 @@ PART 6: DETECT  (frozen table -> records -> the same 3 detectors as step 4)
     RandomForest macro F1 0.809 | F1 BENIGN 0.988 Bot 0.411 PortScan 0.872 DDoS 0.967 | caught conns: Bot 58.6% PortScan 99.1% DDoS 99.3% | false alarms 13.09% (1 s)
                  windows: attack windows flagged 76.0% (Bot 61.1% PortScan 69.7% DDoS 99.2%) | normal windows flagged 7.7%
                  MS2 metrics   connection: recall 0.988 precision 0.881 F1 0.931 false alarms 0.131 AUPRC 0.952  |  window: recall 0.760 precision 0.577 F1 0.656 false alarms 0.077 AUPRC 0.706
-    GradBoosting macro F1 0.702 | F1 BENIGN 0.955 Bot 0.173 PortScan 0.729 DDoS 0.952 | caught conns: Bot 79.9% PortScan 99.6% DDoS 99.4% | false alarms 39.80% (1 s)
-                 windows: attack windows flagged 93.7% (Bot 91.3% PortScan 87.9% DDoS 100.0%) | normal windows flagged 31.0%
-                 MS2 metrics   connection: recall 0.995 precision 0.709 F1 0.828 false alarms 0.398 AUPRC 0.955  |  window: recall 0.937 precision 0.294 F1 0.447 false alarms 0.310 AUPRC 0.783
+    XGBoost      macro F1 0.703 | F1 BENIGN 0.953 Bot 0.168 PortScan 0.744 DDoS 0.948 | caught conns: Bot 82.4% PortScan 99.6% DDoS 99.5% | false alarms 41.00% (1 s)
+                 windows: attack windows flagged 94.4% (Bot 92.3% PortScan 90.2% DDoS 99.6%) | normal windows flagged 31.6%
+                 MS2 metrics   connection: recall 0.995 precision 0.703 F1 0.824 false alarms 0.410 AUPRC 0.956  |  window: recall 0.944 precision 0.291 F1 0.445 false alarms 0.316 AUPRC 0.782
     NeuralNet    macro F1 0.674 | F1 BENIGN 0.920 Bot 0.120 PortScan 0.682 DDoS 0.976 | caught conns: Bot 90.7% PortScan 100.0% DDoS 99.9% | false alarms 60.81% (2 s)
                  windows: attack windows flagged 97.8% (Bot 96.5% PortScan 97.0% DDoS 100.0%) | normal windows flagged 44.0%
                  MS2 metrics   connection: recall 0.999 precision 0.616 F1 0.762 false alarms 0.608 AUPRC 0.870  |  window: recall 0.978 precision 0.234 F1 0.378 false alarms 0.440 AUPRC 0.740
@@ -158,9 +158,9 @@ PART 6: DETECT  (frozen table -> records -> the same 3 detectors as step 4)
     RandomForest macro F1 0.690 | F1 BENIGN 0.937 Bot 0.260 PortScan 0.583 DDoS 0.979 | caught conns: Bot 33.7% PortScan 99.3% DDoS 99.2% | false alarms 31.78% (0 s)
                  windows: attack windows flagged 57.5% (Bot 30.9% PortScan 50.8% DDoS 96.2%) | normal windows flagged 6.6%
                  MS2 metrics   connection: recall 0.988 precision 0.752 F1 0.854 false alarms 0.318 AUPRC 0.959  |  window: recall 0.575 precision 0.544 F1 0.559 false alarms 0.066 AUPRC 0.639
-    GradBoosting macro F1 0.680 | F1 BENIGN 0.932 Bot 0.230 PortScan 0.584 DDoS 0.974 | caught conns: Bot 30.9% PortScan 99.3% DDoS 99.6% | false alarms 32.81% (2 s)
-                 windows: attack windows flagged 56.5% (Bot 28.6% PortScan 51.5% DDoS 95.8%) | normal windows flagged 7.5%
-                 MS2 metrics   connection: recall 0.989 precision 0.747 F1 0.851 false alarms 0.328 AUPRC 0.923  |  window: recall 0.565 precision 0.509 F1 0.535 false alarms 0.075 AUPRC 0.658
+    XGBoost      macro F1 0.643 | F1 BENIGN 0.889 Bot 0.228 PortScan 0.496 DDoS 0.958 | caught conns: Bot 49.3% PortScan 99.5% DDoS 98.9% | false alarms 49.62% (1 s)
+                 windows: attack windows flagged 67.9% (Bot 47.3% PortScan 67.4% DDoS 95.4%) | normal windows flagged 16.3%
+                 MS2 metrics   connection: recall 0.991 precision 0.661 F1 0.793 false alarms 0.496 AUPRC 0.924  |  window: recall 0.679 precision 0.365 F1 0.475 false alarms 0.163 AUPRC 0.660
     NeuralNet    macro F1 0.603 | F1 BENIGN 0.813 Bot 0.200 PortScan 0.425 DDoS 0.973 | caught conns: Bot 67.7% PortScan 99.8% DDoS 100.0% | false alarms 66.75% (0 s)
                  windows: attack windows flagged 79.4% (Bot 63.7% PortScan 79.5% DDoS 100.0%) | normal windows flagged 29.3%
                  MS2 metrics   connection: recall 0.996 precision 0.593 F1 0.744 false alarms 0.668 AUPRC 0.958  |  window: recall 0.794 precision 0.271 F1 0.405 false alarms 0.293 AUPRC 0.650
@@ -170,9 +170,9 @@ PART 6: DETECT  (frozen table -> records -> the same 3 detectors as step 4)
     RandomForest macro F1 0.728 | F1 BENIGN 0.978 Bot 0.137 PortScan 0.893 DDoS 0.903 | caught conns: Bot 98.9% PortScan 99.8% DDoS 99.9% | false alarms 10.92% (4 s)
                  windows: attack windows flagged 98.4% (Bot 98.7% PortScan 94.7% DDoS 100.0%) | normal windows flagged 33.8%
                  MS2 metrics   connection: recall 0.998 precision 0.899 F1 0.946 false alarms 0.109 AUPRC 0.964  |  window: recall 0.984 precision 0.286 F1 0.443 false alarms 0.338 AUPRC 0.864
-    GradBoosting macro F1 0.724 | F1 BENIGN 0.976 Bot 0.134 PortScan 0.892 DDoS 0.896 | caught conns: Bot 98.9% PortScan 99.9% DDoS 100.0% | false alarms 11.94% (2 s)
-                 windows: attack windows flagged 98.4% (Bot 98.7% PortScan 94.7% DDoS 100.0%) | normal windows flagged 35.6%
-                 MS2 metrics   connection: recall 0.999 precision 0.891 F1 0.942 false alarms 0.119 AUPRC 0.980  |  window: recall 0.984 precision 0.276 F1 0.431 false alarms 0.356 AUPRC 0.859
+    XGBoost      macro F1 0.725 | F1 BENIGN 0.976 Bot 0.133 PortScan 0.891 DDoS 0.898 | caught conns: Bot 99.2% PortScan 99.9% DDoS 99.9% | false alarms 12.13% (2 s)
+                 windows: attack windows flagged 98.4% (Bot 98.7% PortScan 94.7% DDoS 100.0%) | normal windows flagged 35.8%
+                 MS2 metrics   connection: recall 0.999 precision 0.889 F1 0.941 false alarms 0.121 AUPRC 0.981  |  window: recall 0.984 precision 0.275 F1 0.429 false alarms 0.358 AUPRC 0.865
     NeuralNet    macro F1 0.717 | F1 BENIGN 0.972 Bot 0.115 PortScan 0.890 DDoS 0.890 | caught conns: Bot 99.2% PortScan 99.9% DDoS 99.9% | false alarms 14.05% (9 s)
                  windows: attack windows flagged 98.2% (Bot 98.7% PortScan 93.9% DDoS 100.0%) | normal windows flagged 39.5%
                  MS2 metrics   connection: recall 0.999 precision 0.874 F1 0.932 false alarms 0.141 AUPRC 0.977  |  window: recall 0.982 precision 0.255 F1 0.405 false alarms 0.395 AUPRC 0.794
@@ -182,9 +182,9 @@ PART 6: DETECT  (frozen table -> records -> the same 3 detectors as step 4)
     RandomForest macro F1 0.730 | F1 BENIGN 0.981 Bot 0.207 PortScan 0.828 DDoS 0.903 | caught conns: Bot 93.8% PortScan 99.5% DDoS 99.7% | false alarms 13.02% (3 s)
                  windows: attack windows flagged 97.6% (Bot 97.1% PortScan 94.7% DDoS 100.0%) | normal windows flagged 30.7%
                  MS2 metrics   connection: recall 0.995 precision 0.882 F1 0.935 false alarms 0.130 AUPRC 0.948  |  window: recall 0.976 precision 0.305 F1 0.464 false alarms 0.307 AUPRC 0.831
-    GradBoosting macro F1 0.722 | F1 BENIGN 0.978 Bot 0.178 PortScan 0.835 DDoS 0.896 | caught conns: Bot 95.8% PortScan 99.7% DDoS 99.9% | false alarms 16.53% (1 s)
-                 windows: attack windows flagged 97.9% (Bot 97.7% PortScan 94.7% DDoS 100.0%) | normal windows flagged 35.3%
-                 MS2 metrics   connection: recall 0.997 precision 0.855 F1 0.921 false alarms 0.165 AUPRC 0.968  |  window: recall 0.979 precision 0.277 F1 0.431 false alarms 0.353 AUPRC 0.869
+    XGBoost      macro F1 0.722 | F1 BENIGN 0.978 Bot 0.180 PortScan 0.831 DDoS 0.898 | caught conns: Bot 95.8% PortScan 99.8% DDoS 99.9% | false alarms 15.96% (2 s)
+                 windows: attack windows flagged 97.8% (Bot 97.4% PortScan 94.7% DDoS 100.0%) | normal windows flagged 34.4%
+                 MS2 metrics   connection: recall 0.997 precision 0.859 F1 0.923 false alarms 0.160 AUPRC 0.973  |  window: recall 0.978 precision 0.281 F1 0.437 false alarms 0.344 AUPRC 0.869
     NeuralNet    macro F1 0.695 | F1 BENIGN 0.968 Bot 0.115 PortScan 0.807 DDoS 0.889 | caught conns: Bot 97.5% PortScan 99.9% DDoS 99.9% | false alarms 23.72% (8 s)
                  windows: attack windows flagged 98.2% (Bot 98.4% PortScan 94.7% DDoS 100.0%) | normal windows flagged 44.8%
                  MS2 metrics   connection: recall 0.999 precision 0.805 F1 0.891 false alarms 0.237 AUPRC 0.971  |  window: recall 0.982 precision 0.232 F1 0.375 false alarms 0.448 AUPRC 0.771
@@ -194,9 +194,9 @@ PART 6: DETECT  (frozen table -> records -> the same 3 detectors as step 4)
     RandomForest macro F1 0.832 | F1 BENIGN 0.992 Bot 0.456 PortScan 0.922 DDoS 0.959 | caught conns: Bot 70.0% PortScan 99.0% DDoS 99.5% | false alarms 12.00% (1 s)
                  windows: attack windows flagged 85.0% (Bot 76.2% PortScan 78.8% DDoS 100.0%) | normal windows flagged 8.9%
                  MS2 metrics   connection: recall 0.989 precision 0.890 F1 0.937 false alarms 0.120 AUPRC 0.932  |  window: recall 0.850 precision 0.569 F1 0.682 false alarms 0.089 AUPRC 0.802
-    GradBoosting macro F1 0.734 | F1 BENIGN 0.975 Bot 0.179 PortScan 0.824 DDoS 0.957 | caught conns: Bot 86.1% PortScan 99.8% DDoS 99.8% | false alarms 29.28% (2 s)
-                 windows: attack windows flagged 96.2% (Bot 94.9% PortScan 92.4% DDoS 100.0%) | normal windows flagged 29.5%
-                 MS2 metrics   connection: recall 0.997 precision 0.769 F1 0.868 false alarms 0.293 AUPRC 0.949  |  window: recall 0.962 precision 0.310 F1 0.469 false alarms 0.295 AUPRC 0.800
+    XGBoost      macro F1 0.732 | F1 BENIGN 0.973 Bot 0.173 PortScan 0.824 DDoS 0.957 | caught conns: Bot 89.2% PortScan 99.6% DDoS 99.8% | false alarms 30.47% (1 s)
+                 windows: attack windows flagged 96.9% (Bot 96.5% PortScan 92.4% DDoS 100.0%) | normal windows flagged 29.5%
+                 MS2 metrics   connection: recall 0.996 precision 0.762 F1 0.863 false alarms 0.305 AUPRC 0.930  |  window: recall 0.969 precision 0.311 F1 0.471 false alarms 0.295 AUPRC 0.812
     NeuralNet    macro F1 0.670 | F1 BENIGN 0.942 Bot 0.094 PortScan 0.677 DDoS 0.964 | caught conns: Bot 95.2% PortScan 100.0% DDoS 100.0% | false alarms 49.84% (2 s)
                  windows: attack windows flagged 98.4% (Bot 98.4% PortScan 95.5% DDoS 100.0%) | normal windows flagged 45.0%
                  MS2 metrics   connection: recall 1.000 precision 0.662 F1 0.797 false alarms 0.498 AUPRC 0.899  |  window: recall 0.984 precision 0.231 F1 0.375 false alarms 0.450 AUPRC 0.748
@@ -206,9 +206,9 @@ PART 6: DETECT  (frozen table -> records -> the same 3 detectors as step 4)
     RandomForest macro F1 0.716 | F1 BENIGN 0.962 Bot 0.286 PortScan 0.700 DDoS 0.916 | caught conns: Bot 39.1% PortScan 99.5% DDoS 97.8% | false alarms 19.89% (0 s)
                  windows: attack windows flagged 62.4% (Bot 40.5% PortScan 59.1% DDoS 92.8%) | normal windows flagged 7.4%
                  MS2 metrics   connection: recall 0.989 precision 0.829 F1 0.902 false alarms 0.199 AUPRC 0.953  |  window: recall 0.624 precision 0.537 F1 0.577 false alarms 0.074 AUPRC 0.636
-    GradBoosting macro F1 0.672 | F1 BENIGN 0.912 Bot 0.203 PortScan 0.590 DDoS 0.984 | caught conns: Bot 62.9% PortScan 99.8% DDoS 99.8% | false alarms 50.88% (1 s)
-                 windows: attack windows flagged 79.9% (Bot 66.6% PortScan 75.8% DDoS 99.6%) | normal windows flagged 24.0%
-                 MS2 metrics   connection: recall 0.996 precision 0.657 F1 0.792 false alarms 0.509 AUPRC 0.966  |  window: recall 0.799 precision 0.314 F1 0.451 false alarms 0.240 AUPRC 0.673
+    XGBoost      macro F1 0.664 | F1 BENIGN 0.907 Bot 0.194 PortScan 0.569 DDoS 0.986 | caught conns: Bot 63.5% PortScan 99.9% DDoS 99.8% | false alarms 52.21% (1 s)
+                 windows: attack windows flagged 80.9% (Bot 66.9% PortScan 79.5% DDoS 100.0%) | normal windows flagged 25.4%
+                 MS2 metrics   connection: recall 0.997 precision 0.651 F1 0.788 false alarms 0.522 AUPRC 0.955  |  window: recall 0.809 precision 0.305 F1 0.442 false alarms 0.254 AUPRC 0.706
     NeuralNet    macro F1 0.615 | F1 BENIGN 0.841 Bot 0.153 PortScan 0.486 DDoS 0.979 | caught conns: Bot 75.4% PortScan 100.0% DDoS 100.0% | false alarms 69.41% (0 s)
                  windows: attack windows flagged 88.2% (Bot 79.7% PortScan 87.1% DDoS 100.0%) | normal windows flagged 39.6%
                  MS2 metrics   connection: recall 0.998 precision 0.584 F1 0.737 false alarms 0.694 AUPRC 0.960  |  window: recall 0.882 precision 0.235 F1 0.371 false alarms 0.396 AUPRC 0.688
@@ -220,28 +220,28 @@ FIX 1: SAME FALSE ALARMS AS TODAY'S METHOD (alarm bar raised until they match)
 
   rec     N model        | false alarms |   bar |      caught: Bot         PortScan             DDoS   (today -> ours)
   49B     1 RandomForest |  2.1% / 0.0% |  1.00 |   89.5% ->  0.0%  100.0% ->  0.0%  100.0% ->  0.0%
-  49B     1 GradBoosting |  2.3% / 2.3% |  1.00 |   99.7% -> 34.3%  100.0% -> 86.7%  100.0% -> 31.5%
+  49B     1 XGBoost      |  2.5% / 2.5% |  1.00 |   99.7% -> 34.3%  100.0% -> 86.4%  100.0% -> 41.7%
   49B     1 NeuralNet    |  3.6% / 3.5% |  1.00 |   99.7% ->  4.5%  100.0% -> 87.8%  100.0% -> 77.7%
   49B    10 RandomForest | 13.4% /13.4% |  0.35 |   49.3% -> 87.0%   19.0% -> 99.7%   77.7% -> 99.8%
-  49B    10 GradBoosting | 15.6% /15.6% |  0.71 |   57.2% -> 91.2%   19.0% -> 99.7%   78.6% -> 99.8%
+  49B    10 XGBoost      | 15.5% /15.5% |  0.75 |   56.7% -> 91.8%   19.1% -> 99.7%   78.7% -> 99.7%
   49B    10 NeuralNet    | 19.6% /19.5% |  0.78 |   57.2% -> 95.2%   19.1% -> 99.8%   78.3% -> 99.7%
   49B   100 RandomForest |  3.4% / 3.3% |  0.99 |   10.8% -> 27.2%    2.1% -> 86.1%   18.4% -> 27.8%
-  49B   100 GradBoosting |  3.6% / 3.6% |  1.00 |   10.8% ->  0.0%    2.1% -> 87.9%   18.5% -> 50.6%
+  49B   100 XGBoost      |  3.4% / 3.4% |  1.00 |   10.8% ->  0.0%    2.1% -> 86.0%   18.4% -> 46.4%
   49B   100 NeuralNet    |  5.0% / 4.9% |  1.00 |    9.3% ->  0.0%    2.1% ->  7.0%   18.3% -> 94.4%
   49B  1000 RandomForest |  0.8% / 0.0% |  1.00 |    0.6% ->  0.0%    0.2% ->  0.0%    1.9% ->  0.0%
-  49B  1000 GradBoosting |  0.8% / 0.6% |  1.00 |    0.6% ->  0.0%    0.2% ->  0.0%    1.9% ->  8.3%
+  49B  1000 XGBoost      |  0.8% / 0.7% |  1.00 |    0.6% ->  0.0%    0.2% ->  5.0%    1.9% ->  4.5%
   49B  1000 NeuralNet    |  1.1% / 1.0% |  1.00 |    0.6% ->  0.0%    0.2% -> 52.6%    1.7% ->  0.1%
   18B     1 RandomForest |  2.1% / 2.1% |  1.00 |   89.5% -> 52.1%  100.0% -> 45.2%  100.0% -> 64.9%
-  18B     1 GradBoosting |  2.3% / 2.3% |  1.00 |   99.7% -> 94.1%  100.0% -> 97.4%  100.0% -> 55.6%
+  18B     1 XGBoost      |  2.5% / 2.4% |  1.00 |   99.7% -> 94.3%  100.0% -> 97.6%  100.0% -> 59.7%
   18B     1 NeuralNet    |  3.6% / 3.6% |  0.99 |   99.7% -> 78.2%  100.0% -> 98.8%  100.0% -> 81.0%
   18B    10 RandomForest | 13.4% /13.3% |  0.48 |   49.3% -> 94.1%   19.0% -> 99.6%   77.7% -> 99.8%
-  18B    10 GradBoosting | 15.6% /15.6% |  0.59 |   57.2% -> 96.3%   19.0% -> 99.7%   78.6% -> 99.9%
+  18B    10 XGBoost      | 15.5% /15.5% |  0.55 |   56.7% -> 95.8%   19.1% -> 99.8%   78.7% -> 99.9%
   18B    10 NeuralNet    | 19.6% /19.5% |  0.70 |   57.2% -> 96.0%   19.1% -> 99.9%   78.3% -> 99.9%
   18B   100 RandomForest |  3.4% / 0.0% |  1.00 |   10.8% ->  0.0%    2.1% ->  0.0%   18.4% ->  0.0%
-  18B   100 GradBoosting |  3.6% / 3.6% |  1.00 |   10.8% ->  0.0%    2.1% -> 85.2%   18.5% -> 64.4%
+  18B   100 XGBoost      |  3.4% / 3.4% |  1.00 |   10.8% ->  0.0%    2.1% -> 72.2%   18.4% -> 61.6%
   18B   100 NeuralNet    |  5.0% / 5.0% |  1.00 |    9.3% ->  0.0%    2.1% -> 66.6%   18.3% -> 79.3%
   18B  1000 RandomForest |  0.8% / 0.0% |  1.00 |    0.6% ->  0.0%    0.2% ->  0.0%    1.9% ->  0.0%
-  18B  1000 GradBoosting |  0.8% / 0.6% |  1.00 |    0.6% ->  0.0%    0.2% -> 36.6%    1.9% ->  0.1%
+  18B  1000 XGBoost      |  0.8% / 0.7% |  1.00 |    0.6% ->  0.0%    0.2% -> 17.7%    1.9% ->  4.6%
   18B  1000 NeuralNet    |  1.1% / 1.1% |  1.00 |    0.6% ->  0.0%    0.2% -> 36.7%    1.7% ->  0.1%
 
 IDEA B: WINDOW LEVEL - 'is the network under attack in these 5 s?'
@@ -250,28 +250,28 @@ IDEA B: WINDOW LEVEL - 'is the network under attack in these 5 s?'
 
   rec     N model        | normal flagged | attack windows flagged: all             Bot        PortScan            DDoS   (today -> ours)
   49B     1 RandomForest |  8.5% / 8.0% |              92.4% -> 94.0%  85.5% -> 92.0%  94.7% -> 87.9% 100.0% ->100.0%
-  49B     1 GradBoosting | 11.1% /11.1% |              98.2% -> 96.2%  98.1% -> 95.5%  95.5% -> 90.9% 100.0% ->100.0%
+  49B     1 XGBoost      | 13.1% /10.6% |              98.1% -> 95.7%  98.4% -> 95.2%  93.9% -> 89.4% 100.0% ->100.0%
   49B     1 NeuralNet    | 16.8% /16.8% |              97.9% -> 94.6%  98.1% -> 93.9%  93.9% -> 86.4% 100.0% ->100.0%
   49B    10 RandomForest | 56.5% /55.9% |              87.1% -> 99.4%  77.5% -> 99.0%  86.4% -> 99.2% 100.0% ->100.0%
-  49B    10 GradBoosting | 59.4% /53.9% |              88.5% -> 99.0%  80.4% -> 99.0%  87.1% -> 97.0% 100.0% ->100.0%
+  49B    10 XGBoost      | 59.6% /59.2% |              88.2% -> 99.3%  79.4% -> 99.4%  87.9% -> 97.7% 100.0% ->100.0%
   49B    10 NeuralNet    | 64.3% /64.3% |              89.9% -> 99.6%  82.3% -> 99.7%  89.4% -> 98.5% 100.0% ->100.0%
   49B   100 RandomForest | 22.2% /21.8% |              60.9% -> 91.0%  32.2% -> 86.8%  59.8% -> 84.8%  99.2% ->100.0%
-  49B   100 GradBoosting | 23.1% /23.1% |              61.3% -> 89.3%  33.1% -> 83.9%  59.8% -> 83.3%  99.2% -> 99.6%
+  49B   100 XGBoost      | 22.3% /22.3% |              60.9% -> 89.3%  32.2% -> 83.0%  59.8% -> 85.6%  99.2% -> 99.6%
   49B   100 NeuralNet    | 31.8% /31.8% |              65.6% -> 92.1%  40.5% -> 87.8%  64.4% -> 88.6%  99.2% -> 99.6%
   49B  1000 RandomForest |  6.7% / 6.4% |              35.0% -> 56.8%   6.1% -> 28.6%  34.8% -> 50.8%  73.0% -> 97.0%
-  49B  1000 GradBoosting |  6.8% / 6.8% |              35.3% -> 56.0%   6.4% -> 27.7%  35.6% -> 50.8%  73.0% -> 96.2%
+  49B  1000 XGBoost      |  6.7% / 6.7% |              35.0% -> 56.9%   6.1% -> 29.6%  34.8% -> 52.3%  73.0% -> 95.4%
   49B  1000 NeuralNet    |  9.5% / 9.5% |              36.6% -> 60.6%   8.7% -> 28.9%  37.9% -> 65.2%  72.6% -> 99.6%
   18B     1 RandomForest |  8.5% / 8.4% |              92.4% -> 96.6%  85.5% -> 96.8%  94.7% -> 90.2% 100.0% ->100.0%
-  18B     1 GradBoosting | 11.1% / 9.5% |              98.2% -> 96.3%  98.1% -> 97.4%  95.5% -> 87.1% 100.0% ->100.0%
+  18B     1 XGBoost      | 13.1% / 9.4% |              98.1% -> 96.9%  98.4% -> 97.1%  93.9% -> 90.9% 100.0% ->100.0%
   18B     1 NeuralNet    | 16.8% /12.2% |              97.9% -> 94.7%  98.1% -> 94.2%  93.9% -> 86.4% 100.0% ->100.0%
   18B    10 RandomForest | 56.5% /40.4% |              87.1% -> 98.2%  77.5% -> 98.4%  86.4% -> 94.7% 100.0% ->100.0%
-  18B    10 GradBoosting | 59.4% /54.4% |              88.5% -> 98.5%  80.4% -> 99.0%  87.1% -> 94.7% 100.0% ->100.0%
+  18B    10 XGBoost      | 59.6% /51.7% |              88.2% -> 98.4%  79.4% -> 98.7%  87.9% -> 94.7% 100.0% ->100.0%
   18B    10 NeuralNet    | 64.3% /64.3% |              89.9% -> 98.7%  82.3% -> 99.0%  89.4% -> 95.5% 100.0% ->100.0%
   18B   100 RandomForest | 22.2% /22.0% |              60.9% -> 92.9%  32.2% -> 89.7%  59.8% -> 87.9%  99.2% ->100.0%
-  18B   100 GradBoosting | 23.1% /23.1% |              61.3% -> 93.5%  33.1% -> 91.0%  59.8% -> 87.9%  99.2% ->100.0%
+  18B   100 XGBoost      | 22.3% /22.3% |              60.9% -> 93.7%  32.2% -> 91.0%  59.8% -> 88.6%  99.2% ->100.0%
   18B   100 NeuralNet    | 31.8% /31.8% |              65.6% -> 94.9%  40.5% -> 93.6%  64.4% -> 89.4%  99.2% -> 99.6%
   18B  1000 RandomForest |  6.7% / 6.2% |              35.0% -> 62.9%   6.1% -> 38.3%  34.8% -> 56.1%  73.0% -> 99.2%
-  18B  1000 GradBoosting |  6.8% / 6.8% |              35.3% -> 63.5%   6.4% -> 37.0%  35.6% -> 63.6%  73.0% -> 98.3%
+  18B  1000 XGBoost      |  6.7% / 6.7% |              35.0% -> 63.8%   6.1% -> 38.6%  34.8% -> 58.3%  73.0% ->100.0%
   18B  1000 NeuralNet    |  9.5% / 9.5% |              36.6% -> 65.0%   8.7% -> 38.6%  37.9% -> 65.2%  72.6% -> 99.6%
 
 MS2 METRICS (Random Forest, attack vs normal, normal alarm bar; AUPRC needs no bar)
@@ -306,4 +306,4 @@ MS2 METRICS (Random Forest, attack vs normal, normal alarm bar; AUPRC needs no b
      1000 ours 49B |  0.575     0.544  0.559       0.066  0.639
      1000 ours 18B |  0.624     0.537  0.577       0.074  0.636
 
-total 77 s
+total 73 s

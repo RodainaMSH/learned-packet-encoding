@@ -68,10 +68,10 @@ Metrics as promised in MS2: recall, precision, F1, false-alarm rate, AUPRC.
 | Level | Detector | N=1 today | N=1 ours 49 B | N=10 today | N=10 ours 49 B | N=100 today | N=100 ours 49 B | N=1000 today | N=1000 ours 49 B |
 |---|---|---|---|---|---|---|---|---|---|
 | connection | Random Forest | 0.997 | 0.955 | 0.613 | 0.935 | 0.510 | 0.952 | 0.495 | 0.959 |
-| connection | Gradient Boosting | 0.999 | 0.977 | 0.615 | 0.969 | 0.510 | 0.955 | 0.495 | 0.923 |
+| connection | XGBoost | 0.999 | 0.973 | 0.615 | 0.953 | 0.510 | 0.956 | 0.495 | 0.924 |
 | connection | Neural network | 0.994 | 0.975 | 0.606 | 0.971 | 0.507 | 0.870 | 0.495 | 0.958 |
 | window | Random Forest | 0.817 | 0.832 | 0.503 | 0.847 | 0.515 | 0.706 | 0.341 | 0.639 |
-| window | Gradient Boosting | 0.951 | 0.871 | 0.547 | 0.853 | 0.526 | 0.783 | 0.339 | 0.658 |
+| window | XGBoost | 0.937 | 0.866 | 0.529 | 0.832 | 0.513 | 0.782 | 0.342 | 0.660 |
 | window | Neural network | 0.933 | 0.760 | 0.589 | 0.787 | 0.511 | 0.740 | 0.316 | 0.650 |
 
 ## Table 6. Same false alarms: our alarm bar raised until ours = today's, then who catches more? (Random Forest; bar read off the test data)

@@ -46,12 +46,12 @@ Recall and AUPRC: average of Bot, PortScan, DDoS. Precision: correct alarms out 
 | Random Forest | Our method | all packets, 49 shared summaries | 2,401 bytes | 94 | 89 | 92 | 12 | 55 |
 | Random Forest | Our method | all packets, 8 shared summaries | 392 bytes | 86 | 88 | 87 | 13 | 52 |
 | Random Forest | Our method | all packets, 1 shared summary | 49 bytes | 77 | 75 | 76 | 32 | 50 |
-| Gradient Boosting | Today's method | keeps 1 packet in 10 | 2,378 bytes | 52 | 64 | 57 | 16 | 38 |
-| Gradient Boosting | Today's method | keeps 1 packet in 100 | 372 bytes | 10 | 56 | 18 | 4 | 23 |
-| Gradient Boosting | Today's method | keeps 1 packet in 1000 | 46 bytes | 1 | 37 | 2 | 1 | 20 |
-| Gradient Boosting | Our method | all packets, 49 shared summaries | 2,401 bytes | 98 | 83 | 90 | 20 | 55 |
-| Gradient Boosting | Our method | all packets, 8 shared summaries | 392 bytes | 93 | 71 | 80 | 40 | 54 |
-| Gradient Boosting | Our method | all packets, 1 shared summary | 49 bytes | 77 | 75 | 76 | 33 | 51 |
+| XGBoost | Today's method | keeps 1 packet in 10 | 2,378 bytes | 51 | 64 | 57 | 16 | 38 |
+| XGBoost | Today's method | keeps 1 packet in 100 | 372 bytes | 10 | 57 | 18 | 3 | 23 |
+| XGBoost | Today's method | keeps 1 packet in 1000 | 46 bytes | 1 | 37 | 2 | 1 | 20 |
+| XGBoost | Our method | all packets, 49 shared summaries | 2,401 bytes | 98 | 82 | 89 | 21 | 57 |
+| XGBoost | Our method | all packets, 8 shared summaries | 392 bytes | 94 | 70 | 80 | 41 | 53 |
+| XGBoost | Our method | all packets, 1 shared summary | 49 bytes | 83 | 66 | 73 | 50 | 49 |
 | Neural network | Today's method | keeps 1 packet in 10 | 2,378 bytes | 52 | 58 | 55 | 20 | 37 |
 | Neural network | Today's method | keeps 1 packet in 100 | 372 bytes | 10 | 47 | 16 | 5 | 23 |
 | Neural network | Today's method | keeps 1 packet in 1000 | 46 bytes | 1 | 28 | 2 | 1 | 20 |
