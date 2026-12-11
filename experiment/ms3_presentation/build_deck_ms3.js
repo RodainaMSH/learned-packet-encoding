@@ -221,11 +221,10 @@ s = slide("Result 4: attacks that vanish before the detector", "Extra measure (n
   "This explains slide 6: at 1 in 100, about 89 of 100 attack connections vanish, so today's method can catch at most about 11 of 100, and it caught 10.");
 T(s, [bold("Today's method: "), { text: "attack connections that vanished, out of 100  " }, { text: "(▼ lower = better)", options: { color: C.green, bold: true } }],
   { x: M, y: 1.85, w: 7.6, h: 0.36, fontSize: 14 });
-pic(s, "deck_fig_vanished.png", M, 2.25, 7.6, 3.9);
-card(s, 8.55, 1.85, 4.08, 1.38, "What \"vanished\" means", "The router kept none of the connection's packets, so it is not in the report. The detector never sees it.", false, 13);
-card(s, 8.55, 3.33, 4.08, 1.38, "Why it happens", "Attack connections are short: a PortScan connection is 1–2 packets. Keep 1 in 100 → almost never one is kept.", false, 13);
-card(s, 8.55, 4.81, 4.08, 1.34, "Our method: 0 vanished", "Every packet is added into a summary, so every attack connection reaches the detector, at every size.", true, 13);
-banner(s, "This explains slide 6: at 1 in 100, 89 of 100 attack connections vanish, so today can catch at most ~11. It caught 10.", 6.25);
+pic(s, "deck_fig_vanished.png", M, 2.3, 7.6, 4.5);
+card(s, 8.55, 1.85, 4.08, 1.55, "What \"vanished\" means", "The router kept none of the connection's packets, so it is not in the report. The detector never sees it.", false, 13);
+card(s, 8.55, 3.52, 4.08, 1.55, "Why it happens", "Attack connections are short: a PortScan connection is 1–2 packets. Keep 1 in 100 → almost never one is kept.", false, 13);
+card(s, 8.55, 5.19, 4.08, 1.6, "Our method: 0 vanished", "Every packet is added into a summary, so every attack connection reaches the detector, at every size.", true, 13);
 
 // 10 Result 5: same false alarms
 s = slide("Result 5: a fairer check with equal false alarms", "We raised our alarm bar until our false alarms equal today's, then counted again (Random Forest)", "MS3 · First results",
