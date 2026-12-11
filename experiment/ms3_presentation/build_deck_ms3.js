@@ -61,7 +61,7 @@ T(s, NAMES, { x: M, y: 5.9, w: 8, h: 0.4, fontSize: 15, color: "AFC3DB" });
 s.addNotes("Today we show the first results of our experiment. In one sentence: when both methods send the same number of bytes, our report lets the detector catch far more attacks than sampling 1 packet in N.");
 
 // 2 Recap (+ today's outline in the subtitle)
-s = slide("Recap: what we compare", "From MS1 and MS2 · today: setup, first results, interpretation, problems, plan", "MS1–MS2 · Recap",
+s = slide("Recap: what we compare", "From MS1 and MS2 · today: our encoding on our data, setup, first results, interpretation, problems, plan", "MS1–MS2 · Recap",
   "Today we show the experimental setup, the first results, what they mean, the problems we met, and what we finish before MS4. First a one-slide reminder. Today, the router keeps only 1 packet in N and throws the rest away, so many attacks never reach the detector. Our method keeps every packet: each packet adds a few learned numbers into one of a few shared summaries. The fair test is that both reports have exactly the same size. MS3 tests RQ1. RQ2, the comparison with a hand-designed summary, is planned for MS4.");
 card(s, M, 2.0, 5.85, 2.3, "Today's method: keep 1 packet in N", [
   { text: "The router keeps 1 packet in N and throws the rest away.", options: { breakLine: true } },
@@ -76,7 +76,48 @@ tbl(s, [["", "Research question", "Status"],
   ["RQ2", "Does a summary learned for attack detection beat a fixed (hand-designed) design?", "Planned for MS4"]], [0.9, 8.8, 2.23], 4.55, 14, 0.5);
 banner(s, "The fair test: both methods send exactly the same bytes every 5 s, and the same AI detectors read both.", 6.15);
 
-// 3 Setup: dataset and topology
+// 3 Our encoding, step by step, on our data (real numbers from the step 2-5 run logs)
+s = slide("Our encoding, step by step, on our data",
+  "Real numbers from our run (CIC-IDS2017, Friday) · example: 8 shared summaries = 392 B every 5 s · white rows = our encoding", "MS3 · Our method",
+  "This slide shows what our encoding actually did on our data, step by step, at the middle report size: 8 shared summaries, 392 bytes every 5 seconds. " +
+  "Steps 1 and 2 prepare the dataset: we read 9.5 million packets in 397 thousand connections and give each packet its true label, which is only used for training and scoring. " +
+  "Steps 3 to 7 are our encoding, what the router would do. Step 3: the addresses and ports go through CRC32, and the remainder after dividing by 8 picks the slot; for example this DDoS connection goes to slot 1. " +
+  "Step 4: size, gap and flag put the packet into one of 18 kinds; PortScan packets are almost all small SYN or small 'other' packets. " +
+  "Step 5: the table of 18 kinds times 8 numbers is learned once on the training traffic, then frozen. " +
+  "Step 6: every packet adds its kind's 8 numbers into its slot and the count goes up by one, so no packet is thrown away. " +
+  "Step 7: every 5 seconds the 8 slots are sent, 392 bytes, about the same as keeping 1 packet in 100. Step 8: the detectors read the slots; Random Forest caught 86 of 100 attack connections, today's method 10.");
+{
+  const b = (t) => ({ text: t, options: { bold: true } });
+  const rows = [
+    ["1", "Read packets", "Keep WHO (addresses, ports), WHAT KIND (size, flags) and WHEN of each packet",
+     [{ text: "9,997,874 packets in the file → " }, b("9,507,152 kept"), { text: " (407,188 recording copies removed) · " }, b("396,924 connections")]],
+    ["2", "Label", "Give each packet its true label, only to train and to score (the router never sees it)",
+     [{ text: "Normal, Bot, PortScan or DDoS · 308,345 packets (3.2%) marked " }, b("uncertain"), { text: " (mixed labels)" }]],
+    ["3", "WHO → slot", "Addresses + ports → CRC32 → remainder of ÷ S = slot number",
+     [{ text: "DDoS 172.16.0.1:49533 → 192.168.10.50:80 → CRC32 2,280,741,105 → " }, b("slot 1 of 8")]],
+    ["4", "WHAT KIND", "Size (small / medium / large) × gap (short / long) × flag (SYN / ACK / other) = 1 of 18 kinds",
+     [{ text: "Normal: 41% small·short·ACK, 39% large·short·ACK · DDoS: 57% small·short·ACK · " }, b("PortScan: 99% small SYN or small 'other'")]],
+    ["5", "Learn the table", "Table: 18 kinds × 8 numbers. Starts random; learned with a small network on the training 70%, then frozen",
+     [{ text: "20 rounds (PyTorch) · error 0.90 → 0.41 → " }, b("0.31"), { text: " (rounds 1, 5, 20)" }]],
+    ["6", "Look up + ADD", "Every packet adds its kind's 8 numbers into its slot's running sum, and count + 1",
+     [{ text: "Every packet counted, " }, b("none thrown away"), { text: " · about 120 connections share each slot in 5 s" }]],
+    ["7", "Send every 5 s", "Send S slots × 49 B (13-B key + 8 numbers + count), then reset them to 0",
+     [b("8 × 49 B = 392 B"), { text: " (today's method at 1 in 100: 372 B) · 38,238 test records" }]],
+    ["8", "Detect", "Random Forest, XGBoost and a neural network read the 9 numbers of each slot",
+     [{ text: "Random Forest caught " }, b("86 of 100"), { text: " attack connections (today: 10) · 0 vanished (today: 89)" }]],
+  ];
+  const hdr = ["#", "Step", "What the step does", "What happened in our data"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.navy } } }));
+  const body = rows.map((r, i) => {
+    const fill = { color: i >= 2 && i <= 6 ? C.white : C.ice };     // white = steps 3-7, our encoding itself
+    return [{ text: r[0], options: { fill, bold: true, color: C.coral, align: "center" } },
+            { text: r[1], options: { fill, bold: true } }, { text: r[2], options: { fill } }, { text: r[3], options: { fill } }];
+  });
+  s.addTable([hdr, ...body], { x: M, y: 1.9, w: W - 2 * M, colW: [0.45, 1.75, 4.6, 5.13], fontFace: "Calibri", fontSize: 12,
+    color: C.navy, border: { type: "solid", pt: 0.5, color: C.line }, valign: "middle", margin: 0.06,
+    rowH: [0.38, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52] });
+}
+
+// 4 Setup: dataset and topology
 s = slide("Setup 1: dataset, topology and scenario", "One real recorded day; the router is replayed in software", "MS3 · Setup",
   "We use the public CIC-IDS2017 dataset, Friday 7 July 2017. The attackers sit outside the firewall; inside is the victim network with a web server and office PCs. Every packet was recorded at the victim network. Our experiment replays these recorded packets in software, one by one, as if a router saw them, and runs today's method and ours on the same stream. The scenario has normal traffic and three attacks: Bot in the morning, PortScan and DDoS in the afternoon. We split connections 70% for training and 30% for testing.");
 // topology
@@ -99,7 +140,7 @@ tbl(s, [["Fact", "Value"],
   ["Split", "70% train / 30% test, by connection (seed 42)"],
   ["Test connections", "57,585 normal · 353 Bot · 47,534 PortScan · 8,387 DDoS"]], [1.85, 3.95], 1.95, 13, 0.55, 7.0, 5.63);
 
-// 4 Setup: pipeline, tools, parameters and compared runs (one slide)
+// 5 Setup: pipeline, tools, parameters and compared runs (one slide)
 s = slide("Setup 2: pipeline, tools, parameters, runs", "Six Python scripts; the same settings for both methods; only the report changes", "MS3 · Setup",
   "The experiment is six Python scripts that run one after another, on one Mac, in about three minutes. Steps 1 to 3 check and read the data and label every packet. Step 4 is today's method, step 5 is ours, step 6 makes the tables and figures. The tools are NumPy and pandas for the data, PyTorch to learn our table, scikit-learn for the three detectors and the metrics, and matplotlib for the figures. " +
   "Settings: both methods send a report every 5 seconds. Today's method keeps 1 packet in 10, 100 or 1000 and sends 45 bytes per connection. Ours keeps every packet and sends shared summaries of 49 bytes. " +
@@ -121,25 +162,25 @@ tbl(s, [["Size", "Today: bytes / 5 s", "Ours: bytes / 5 s"],
 box(s, 7.03, 5.6, 5.6, 0.95, C.tint, C.coral);
 T(s, [red("3 sizes × 2 methods × 3 detectors = 18 runs"), { text: " (+ 6 reference runs), all scored on the same 113,859 test connections." }], { x: 7.15, y: 5.65, w: 5.36, h: 0.85, fontSize: 12.5, valign: "middle" });
 
-// 5 Result 1: main figure
+// 6 Result 1: main figure
 s = slide("Result 1: same report size, far more attacks caught", "All 5 MS2 metrics, Random Forest; compare the same shade on both sides", "MS3 · First results",
   "Left is today's method, right is ours; the same shade means the same report size. The green arrows under each metric say which way is better: higher for recall, precision, F1 and AUPRC, lower for false alarms. Look at recall, attacks caught out of 100: today 49, 10 and 1; ours 94, 86 and 77. Precision, F1 and AUPRC are also higher for ours. The one place we lose is false alarms with the tiniest report: 32 out of 100, because one summary mixes all connections.");
 pic(s, "deck_fig_all_metrics_random_forest.png", M, 1.84, W - 2 * M, 4.36);
 banner(s, "At 372 bytes every 5 s: today catches 10 of 100 attacks, ours 86. The cost: more false alarms with 1 summary (32 vs 1).", 6.25);
 
-// 6 Result 2: XGBoost
+// 7 Result 2: XGBoost
 s = slide("Result 2: XGBoost tells the same story", "Same figure, second detector (XGBoost, as planned in MS2)", "MS3 · First results",
   "With XGBoost, the detector we planned in MS2, the picture is the same: today's method drops to 1 attack in 100 at the tiny size, ours still catches 83 or more. Green arrows under each metric show which way is better: higher for recall, precision, F1 and AUPRC, lower for false alarms. XGBoost raises more false alarms with our report than Random Forest does: 21, 41 and 50 out of 100.");
 pic(s, "deck_fig_all_metrics_xgboost.png", M, 1.84, W - 2 * M, 4.36);
 banner(s, "Recall: today 51 / 10 / 1, ours 98 / 94 / 83. But more false alarms than Random Forest: 21 / 41 / 50.", 6.25);
 
-// 7 Result 3: Neural network
+// 8 Result 3: Neural network
 s = slide("Result 3: the neural network tells the same story", "Same figure, third detector", "MS3 · First results",
   "The small neural network catches the most attacks with our report, 99, 97 and 89 out of 100, but it also raises the most false alarms. Across the three detectors, Random Forest gives the best balance, so it is our main detector.");
 pic(s, "deck_fig_all_metrics_neural_network.png", M, 1.84, W - 2 * M, 4.36);
 banner(s, "Catches the most (99 / 97 / 89) but the most false alarms (31 / 61 / 67): Random Forest is our main detector.", 6.25);
 
-// 8 Result 4: vanished
+// 9 Result 4: vanished
 s = slide("Result 4: why today's method misses attacks", "Attack connections that never reach the detector (no packet kept)", "MS3 · First results",
   "This shows why today's method fails. If none of a connection's packets is kept, that connection is not in any report, so no detector can catch it. With 1 in 100, 98 of every 100 PortScan connections vanish. In our method every packet is added into a summary, so nothing vanishes.");
 pic(s, "deck_fig_vanished.png", M, 1.95, 7.6, 4.2);
@@ -147,7 +188,7 @@ card(s, 8.55, 2.0, 4.08, 1.85, "Today's method", "Most attack connections are sh
 card(s, 8.55, 4.05, 4.08, 2.05, "Our method: 0 vanished", "Every packet adds its numbers into a summary, so every attack connection is in the report, at every size.", true, 13.5);
 banner(s, "At 1 in 100, 98 of 100 PortScan connections never reach the detector: no detector can catch what it never sees.", 6.25);
 
-// 9 Result 5: same false alarms
+// 10 Result 5: same false alarms
 s = slide("Result 5: a fairer check with equal false alarms", "We raised our alarm bar until our false alarms equal today's, then counted again (Random Forest)", "MS3 · First results",
   "Our method raises more false alarms, so we made the check fairer. We made our detector stricter until its false alarms were equal to today's, and counted the attacks caught again. At the two bigger sizes ours still wins clearly. With one summary for the whole network it cannot point to the attacker, but it can still say that an attack is happening in these 5 seconds.");
 tbl(s, [["Report size", "False alarms (both)", "Bot caught", "PortScan caught", "DDoS caught"],
@@ -162,7 +203,7 @@ card(s, M, 4.65, 11.93, 1.4, "And with 1 summary: 'is the network under attack i
   { text: "With equal false alarms (about 7 of 100 normal 5-s windows), attack windows flagged: today " }, bold("35%"), { text: " → ours " }, red("57%"), { text: " (49-B summary) and " }, red("63%"), { text: " (18-B summary)." }], false, 14);
 banner(s, "Bigger sizes: ours wins even at equal false alarms. Tiny size: ours tells THAT an attack happens, not WHO.", 6.25);
 
-// 10 Interpretation
+// 11 Interpretation
 s = slide("Interpretation", "What the first results suggest, and what is still uncertain", "MS3 · Interpretation",
   "What the results suggest: the main weakness of today's method is that packets are thrown away, and our report fixes that at the same size. This is first evidence for RQ1 with all three detectors. The price is sharing: with very few summaries we get more false alarms and cannot point to the attacker. What is uncertain: the fair alarm bar was picked on the test data, attacks are about half of our test connections, we used one day of one dataset, and RQ2 is not tested yet.");
 card(s, M, 2.0, 5.85, 4.05, "What the results suggest", bullets([
@@ -177,7 +218,7 @@ card(s, M + 6.08, 2.0, 5.85, 4.05, "What is still uncertain", bullets([
   "RQ2 (learned vs hand-designed summary) is not tested yet."]), true, 16);
 banner(s, "Same bytes, far more attacks caught: the gain is real, but false alarms at tiny sizes are the open problem.", 6.25);
 
-// 11 Problems encountered + plan before MS4 (one slide)
+// 12 Problems encountered + plan before MS4 (one slide)
 s = slide("Problems encountered and plan before MS4", "Left: what went wrong and what we did · Right: what we finish next", "MS3 · Problems · Plan",
   "On the left are the problems we met. Some were about the data: the file format, duplicated packets and connections with mixed labels. Some were about our method: lost DDoS records, numbers too big for 2 bytes, and too many false alarms. Each row shows what we did about it. " +
   "On the right is the plan before MS4. We choose the alarm bar on held-out training data. We add the hand-designed summary to answer RQ2. We test on the other days and datasets named in MS2, with earlier days for training and later days for testing. We use a realistic share of attacks, try other summary sizes, and report the cost on the router.");
@@ -197,7 +238,7 @@ tbl(s, [["#", "Plan before MS4", "Why"],
   ["5", "Other summary sizes (4, 16 numbers), less sharing", "Fewer false alarms"],
   ["6", "Measure router cost: work per packet, memory", "Show it is practical"]], [0.4, 3.4, 2.05], 2.0, 12, 0.64, M + 6.08, 5.85);
 
-// 12 Closing
+// 13 Closing
 s = pres.addSlide({ masterName: "DARK" });
 T(s, "Thank you, questions?", { x: M, y: 2.6, w: 12, h: 1.0, fontSize: 40, bold: true, color: C.white, valign: "middle" });
 T(s, "Same report size, every packet counted: far more attacks caught", { x: M, y: 3.7, w: 12, h: 0.6, fontSize: 20, color: "DCE6F2" });
