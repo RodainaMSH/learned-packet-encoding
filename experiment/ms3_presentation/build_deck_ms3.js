@@ -126,28 +126,43 @@ s = slide("Our encoding on our data, in 4 steps",
   T(s, "100 packets in → still 8 numbers + 1 count out.   Random Forest: ours caught 86 of 100 attacks, today's method 10.", { x: M + 0.2, y: 6.2, w: W - 2 * M - 0.4, h: 0.5, fontSize: 15, italic: true, color: C.white, valign: "middle" });
 }
 
-// 4 Setup: dataset and topology
-s = slide("Setup 1: dataset, topology and scenario", "One real recorded day; the router is replayed in software", "MS3 · Setup",
-  "We use the public CIC-IDS2017 dataset, Friday 7 July 2017: researchers built a small company network and attacked it for one day. The attackers sit outside on the internet; their traffic passes the firewall, so in the data it appears to come from 172.16.0.1. Inside is the victim network with a web server and office PCs. Every packet was recorded at the edge of the victim network, and that is exactly where our router sits. We read this recording packet by packet, as this router would see them, and run today's method and ours on the same packets, so the comparison is fair. The scenario has normal traffic and three attacks: Bot in the morning, PortScan and DDoS in the afternoon. We split connections 70% for training and 30% for testing.");
-// topology
-const tb = (x, y, w, h, title, body, hl) => { box(s, x, y, w, h, hl ? C.tint : C.white, hl ? C.coral : C.line); T(s, title, { x: x + 0.08, y: y + 0.06, w: w - 0.16, h: 0.36, fontSize: 14, bold: true, color: hl ? C.coral : C.navy, align: "center" }); T(s, body, { x: x + 0.08, y: y + 0.42, w: w - 0.16, h: h - 0.48, fontSize: 12, color: C.grey, align: "center" }); };
-T(s, "TOPOLOGY (CIC-IDS2017 testbed)", { x: M, y: 1.95, w: 5, h: 0.3, fontSize: 11, bold: true, color: C.teal });
-tb(M, 2.35, 1.75, 1.35, "Attackers", "outside network\n205.174.165.x", true);
-tb(M + 2.15, 2.35, 1.75, 1.35, "Firewall", "attacks appear from 172.16.0.1");
-tb(M + 4.3, 2.35, 1.75, 1.35, "Victim network", "web server 192.168.10.50\noffice PCs 192.168.10.x");
-arrow(s, M + 1.78, 3.02, M + 2.12, 3.02, C.coral); arrow(s, M + 3.93, 3.02, M + 4.27, 3.02, C.coral);
-box(s, M + 4.125, 3.95, 2.1, 0.55, C.tint, C.coral);
-T(s, [{ text: "Our router sits here", options: { bold: true, color: C.coral, breakLine: true } }, { text: "(every packet recorded)", options: { fontSize: 11, color: C.grey } }], { x: M + 4.125, y: 3.95, w: 2.1, h: 0.55, fontSize: 13, align: "center", valign: "middle", margin: 0 });
-s.addShape(pres.shapes.LINE, { x: M + 5.175, y: 3.7, w: 0, h: 0.25, line: { color: C.grey, width: 1.25 } });
-box(s, M, 4.75, 6.05, 0.95, C.white, C.line);
-T(s, [bold("Our experiment: "), { text: "we read the recording packet by packet, as this router would see them, and run both methods on it (today's and ours)." }], { x: M + 0.12, y: 4.8, w: 5.8, h: 0.85, fontSize: 14.5, valign: "middle" });
-tbl(s, [["Fact", "Value"],
-  ["Dataset", "CIC-IDS2017, Friday 7 July 2017 (8 hours)"],
-  ["Packets used", "9,507,152 (IPv4 TCP/UDP, copies removed)"],
-  ["Connections", "396,924"],
-  ["Scenario", "Normal traffic + Bot (morning), PortScan and DDoS (afternoon)"],
-  ["Split", "70% train / 30% test, by connection (seed 42)"],
-  ["Test connections", "57,585 normal · 353 Bot · 47,534 PortScan · 8,387 DDoS"]], [1.85, 3.95], 1.95, 13, 0.55, 7.0, 5.63);
+// 4 Setup: dataset, topology (3 boxes: Internet -> our router -> company) and scenario
+s = slide("Setup 1: dataset, topology and scenario", "One real recorded day of a company network under attack", "MS3 · Setup",
+  "We use the public CIC-IDS2017 dataset, Friday 7 July 2017. The topology is the network where this dataset was recorded, simplified: " +
+  "the attackers are on the internet, the company network with a web server and office PCs is the victim, and every packet was recorded at the entrance between them. " +
+  "This is their network; our only addition is that we put our router at that entrance, the recording spot. A real company looks the same: a router at the entrance sees every packet going in and out. " +
+  "Our code reads the recording packet by packet, like this router would, and runs today's method and ours on the same packets, so the comparison is fair. " +
+  "The day has normal traffic plus three attacks: Bot in the morning, PortScan and DDoS in the afternoon; 9.5 million packets in about 397 thousand connections. " +
+  "We split by connection, 70 percent for training and 30 percent for testing, which gives 113,859 test connections.");
+{
+  T(s, [{ text: "TOPOLOGY", options: { bold: true, color: C.coral } }, { text: "  ·  the network where CIC-IDS2017 was recorded (simplified)", options: { color: C.grey } }],
+    { x: M, y: 1.88, w: 11.9, h: 0.3, fontSize: 12 });
+  const tb = (x, w, title, sub, hl) => { box(s, x, 2.2, w, 0.85, hl ? C.tint : C.white, hl ? C.coral : C.line);
+    T(s, title, { x, y: 2.23, w, h: 0.4, fontSize: 17, bold: true, align: "center", valign: "middle", color: hl ? C.coral : C.navy });
+    T(s, sub, { x, y: 2.61, w, h: 0.36, fontSize: 13, align: "center", valign: "middle", color: C.grey }); };
+  const arr = (x1, x2) => s.addShape(pres.shapes.LINE, { x: x1, y: 2.62, w: x2 - x1, h: 0, line: { color: C.grey, width: 2, endArrowType: "triangle" } });
+  tb(M, 3.4, "Internet", "the attackers are here");
+  arr(M + 3.5, M + 4.2);
+  tb(M + 4.3, 3.33, "Our router", "every packet passes here (recorded)", true);
+  arr(M + 7.73, M + 8.43);
+  tb(M + 8.53, 3.4, "Company network", "web server + office PCs (victims)");
+  T(s, [bold("Their network. Our only addition: "), { text: "our router at the entrance, where every packet was recorded.", options: { breakLine: true } },
+        { text: "A real company looks the same: its router sits at the entrance and sees every packet in and out.", options: { italic: true, color: C.grey } }],
+    { x: M, y: 3.1, w: W - 2 * M, h: 0.6, fontSize: 14, valign: "middle" });
+  const rows = [
+    ["Dataset", [bold("CIC-IDS2017"), { text: ", public · Friday 7 July 2017 · 8 hours" }]],
+    ["How we run it", [{ text: "Our code reads the recording packet by packet, like the router, and runs " }, bold("both methods on the same packets")]],
+    ["Scenario", [{ text: "Normal traffic all day + 3 attacks: " }, bold("Bot"), { text: " (morning), " }, bold("PortScan"), { text: " and " }, bold("DDoS"), { text: " (afternoon)" }]],
+    ["Size", [bold("9.5 million packets"), { text: " in " }, bold("396,924 connections")]],
+    ["Train / test", [{ text: "70% / 30%, by connection (a connection is never in both) · " }, bold("113,859 test connections")]],
+  ];
+  const hdr = ["Fact", "Value"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.navy } } }));
+  const body = rows.map((r) => [{ text: r[0], options: { bold: true } }, { text: r[1] }]);
+  s.addTable([hdr, ...body], { x: M, y: 3.82, w: W - 2 * M, colW: [2.3, 9.63], fontFace: "Calibri", fontSize: 15,
+    color: C.navy, fill: { color: C.white }, border: { type: "solid", pt: 0.5, color: C.line }, valign: "middle", margin: 0.08,
+    rowH: [0.36, 0.4, 0.4, 0.4, 0.4, 0.4] });
+  banner(s, "Same recording, same packets for both methods: a fair comparison.", 6.35);
+}
 
 // 5 Setup: pipeline, tools, parameters and compared runs (one slide)
 s = slide("Setup 2: pipeline, tools, parameters, runs", "Six Python scripts; the same settings for both methods; only the report changes", "MS3 · Setup",
