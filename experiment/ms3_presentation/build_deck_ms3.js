@@ -76,28 +76,28 @@ tbl(s, [["", "Research question", "Status"],
   ["RQ2", "Does a summary learned for attack detection beat a fixed (hand-designed) design?", "Planned for MS4"]], [0.9, 8.8, 2.23], 4.55, 14, 0.5);
 banner(s, "The fair test: both methods send exactly the same bytes every 5 s, and the same AI detectors read both.", 6.15);
 
-// 3 Our encoding on our data, in 4 steps (+ step 3 up close: 100 packets added into one box)
+// 3 Our encoding on our data, in 4 steps (+ step 3 up close: 100 packets added into one summary)
 s = slide("Our encoding on our data, in 4 steps",
-  "What the router does with every packet · our data: 9.5 million packets · 8 boxes = 392 bytes every 5 s", "MS3 · Our method",
+  "What the router does with every packet · our data: 9.5 million packets · 8 shared summaries = 392 bytes every 5 s", "MS3 · Our method",
   "This slide shows what the router does with every packet, in 4 steps. " +
-  "Step 1: the addresses and ports go through a hash, and the result picks one of 8 boxes; in our data about 120 connections share one box in 5 seconds. " +
+  "Step 1: the addresses and ports go through a hash, and the result picks one of 8 shared summaries; in our data about 120 connections share one summary in 5 seconds. " +
   "Step 2: the packet's size, gap and flag give one of 18 kinds; for example 99 percent of PortScan packets are small SYN or small 'other' packets. " +
-  "Step 3 is the key step, shown up close below: each packet adds its kind's 8 learned numbers into its box. " +
+  "Step 3 is the key step, shown up close below: each packet adds its kind's 8 learned numbers into its summary. " +
   "Take one web visit with 100 packets: 1 SYN, 50 small ACK and 49 large ACK. The SYN adds its row once, the small ACK row is added 50 times, the large ACK row 49 times. " +
-  "Summed up, the box holds 9, 50, 245, 1, 100, 49, 0, 0 and a count of 100. So 100 packets went in, and still only 8 numbers and one count come out. " +
+  "Summed up, the summary holds 9, 50, 245, 1, 100, 49, 0, 0 and a count of 100. So 100 packets went in, and still only 8 numbers and one count come out. " +
   "These numbers are for illustration; the real learned numbers are decimals. " +
-  "Step 4: every 5 seconds the 8 boxes are sent, 392 bytes, about the same as today's method keeping 1 packet in 100, then emptied. " +
+  "Step 4: every 5 seconds the 8 shared summaries are sent, 392 bytes, about the same as today's method keeping 1 packet in 100, then emptied. " +
   "Because no packet is thrown away, Random Forest caught 86 of 100 attack connections with ours, and 10 with today's method.");
 {
   const b = bold;
   const rows = [
-    ["1", "Pick a box", "Addresses + ports → hash → one of 8 boxes",
-     [{ text: "About " }, b("120 connections share one box"), { text: " in 5 s" }]],
+    ["1", "Pick a summary", "Addresses + ports → hash → one of 8 shared summaries",
+     [{ text: "About " }, b("120 connections share one summary"), { text: " in 5 s" }]],
     ["2", "Name the kind", "Size + gap + flag → one of 18 kinds",
      [{ text: "Normal: mostly ACK · " }, b("PortScan: 99% small SYN / other")]],
-    ["3", "Add", "Add the kind's 8 learned numbers into the box",
+    ["3", "Add", "Add the kind's 8 learned numbers into the summary",
      [{ text: "9.5 million packets, " }, b("none thrown away")]],
-    ["4", "Send", "Every 5 s: send the boxes, empty them",
+    ["4", "Send", "Every 5 s: send the summaries, reset them",
      [b("8 × 49 B = 392 B"), { text: "  (today: 372 B)" }]],
   ];
   const hdr = ["", "Step", "What happens", "In our data"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.navy } } }));
@@ -108,16 +108,16 @@ s = slide("Our encoding on our data, in 4 steps",
     color: C.navy, fill: { color: C.white }, border: { type: "solid", pt: 0.5, color: C.line }, valign: "middle", margin: 0.03,
     rowH: [0.38, 0.42, 0.42, 0.42, 0.42] });
   box(s, M, 4.15, W - 2 * M, 1.85, C.tint, C.coral);
-  T(s, [b("Step 3 up close: "), { text: "one web visit, 100 packets, all added into ONE box" },
+  T(s, [b("Step 3 up close: "), { text: "one web visit, 100 packets, all added into ONE summary" },
         { text: "   (numbers for illustration; the learned ones are decimals)", options: { italic: true, color: C.grey, fontSize: 12 } }],
     { x: M + 0.15, y: 4.18, w: W - 2 * M - 0.3, h: 0.36, fontSize: 15, valign: "middle" });
-  const ph = ["Packets", "Kind's 8 numbers", "×", "Added into the box"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.coral } } }));
+  const ph = ["Packets", "Kind's 8 numbers", "×", "Added into the summary"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.coral } } }));
   const pr = [
     ["1 SYN", "9, 0, 0, 1, 0, 0, 0, 0", "× 1", "9, 0, 0, 1, 0, 0, 0, 0"],
     ["50 small ACK", "0, 1, 0, 0, 2, 0, 0, 0", "× 50", "0, 50, 0, 0, 100, 0, 0, 0"],
     ["49 large ACK", "0, 0, 5, 0, 0, 1, 0, 0", "× 49", "0, 0, 245, 0, 0, 49, 0, 0"],
   ].map((r) => [{ text: r[0] }, { text: r[1] }, { text: r[2], options: { align: "center" } }, { text: r[3] }]);
-  const tot = [{ text: "The box sends", options: { bold: true, color: C.coral } }, { text: "", options: {} }, { text: "=", options: { align: "center", bold: true } },
+  const tot = [{ text: "The summary sends", options: { bold: true, color: C.coral } }, { text: "", options: {} }, { text: "=", options: { align: "center", bold: true } },
     { text: "9, 50, 245, 1, 100, 49, 0, 0   + count 100", options: { bold: true, color: C.coral } }];
   s.addTable([ph, ...pr, tot], { x: M + 0.15, y: 4.55, w: W - 2 * M - 0.3, colW: [2.2, 3.4, 0.8, 5.23], fontFace: "Calibri", fontSize: 12.5,
     color: C.navy, fill: { color: C.white }, border: { type: "solid", pt: 0.5, color: C.line }, valign: "middle", margin: 0.02,
@@ -164,27 +164,34 @@ s = slide("Setup 1: dataset, topology and scenario", "One real recorded day of a
   banner(s, "Same recording, same packets for both methods: a fair comparison.", 6.35);
 }
 
-// 5 Setup: pipeline, tools, parameters and compared runs (one slide)
-s = slide("Setup 2: pipeline, tools, parameters, runs", "Six Python scripts; the same settings for both methods; only the report changes", "MS3 · Setup",
-  "The experiment is six Python scripts that run one after another, on one Mac, in about three minutes. Steps 1 to 3 check and read the data and label every packet. Step 4 is today's method, step 5 is ours, step 6 makes the tables and figures. The tools are NumPy and pandas for the data, PyTorch to learn our table, scikit-learn for the three detectors and the metrics, and matplotlib for the figures. " +
-  "Settings: both methods send a report every 5 seconds. Today's method keeps 1 packet in 10, 100 or 1000 and sends 45 bytes per connection. Ours keeps every packet and sends shared summaries of 49 bytes. " +
-  "The fair test is on the right: for each sampling rate we measured the bytes today's report needs, then gave our method the same budget. For example, 1 in 100 needs 372 bytes, so we use 8 summaries, 392 bytes. 3 sizes, 2 methods and 3 detectors give 18 runs, plus a reference with no sampling.");
-flow(s, [["1 Get data", "check the files"], ["2 Read packets", "NumPy: own pcapng reader"], ["3 Label", "pandas: normal or attack type"],
-  ["4 Sampling", "keep 1 in N, count"], ["5 Our method", "PyTorch: learn the table", true], ["6 Results", "scikit-learn, matplotlib"]], 1.95, 1.05, 12);
-tbl(s, [["Setting", "Today's method", "Our method"],
-  ["Report window", "5 s", "5 s"],
-  ["What is kept", "1 packet in N", "every packet"],
-  ["One record", "45 B: key + 8 counters", "49 B: key + 8 learned numbers + count (also 18 B)"],
-  ["Learning", "–", "small network 9→32→16→4, 20 rounds, Adam 0.01, then frozen"],
-  ["Detectors", "Random Forest (main), XGBoost, neural network", "the same 3"],
-  ["Metrics (MS2)", "recall, precision, F1, false alarms, AUPRC", "the same"]], [1.45, 2.15, 2.55], 3.25, 11.5, 0.44, M, 6.15);
-tbl(s, [["Size", "Today: bytes / 5 s", "Ours: bytes / 5 s"],
-  ["Big", "1 in 10: 2,378", "49 summaries: 2,401"],
-  ["Middle", "1 in 100: 372", "8 summaries: 392"],
-  ["Tiny", "1 in 1000: 46", "1 summary: 49"],
-  ["Reference", "every packet: 7,665", "156 summaries: 7,644"]], [1.1, 2.2, 2.3], 3.25, 12, 0.44, 7.03, 5.6);
-box(s, 7.03, 5.6, 5.6, 0.95, C.tint, C.coral);
-T(s, [red("3 sizes × 2 methods × 3 detectors = 18 runs"), { text: " (+ 6 reference runs), all scored on the same 113,859 test connections." }], { x: 7.15, y: 5.65, w: 5.36, h: 0.85, fontSize: 12.5, valign: "middle" });
+// 5 Setup 2: tools and settings (one short table; byte details in the notes)
+s = slide("Setup 2: tools and settings", "The same settings for both methods; only the report changes", "MS3 · Setup",
+  "Both methods use the same pipeline, tools, detectors and metrics; only the report changes. The pipeline is six Python scripts run in order: get data, read packets, label, today's method, our method, results. " +
+  "Today's method keeps 1 packet in N and reports only the connections that had a kept packet, one 45-byte record each: a 13-byte key with addresses, ports and protocol, plus 8 counters of 4 bytes (packets, bytes, SYN, ACK, FIN, RST, PSH, duration). " +
+  "Our method keeps every packet and sums all connections into a few shared summaries of 49 bytes each: the same key, 8 learned numbers and a count. " +
+  "We measured how many bytes today's report needs every 5 seconds and gave our method the same bytes. For example, at 1 in 100 about 170 connections are active in 5 seconds but only about 8 had a kept packet, so today's report is about 8 times 45, 372 bytes, and the other connections vanish. We use 8 shared summaries, 392 bytes, and every connection is summed into them. " +
+  "At 1 in 10 it is 2,378 bytes and 49 summaries; at 1 in 1000 it is 46 bytes and 1 summary. " +
+  "Our table is learned with PyTorch together with a small network (9, 32, 16, 4 neurons, 20 rounds, Adam 0.01) and then frozen. 3 sizes times 2 methods times 3 detectors gives 18 runs; we also ran a reference with every packet kept and a smaller 18-byte summary.");
+{
+  const hdr = ["", "Today's method", "Our method"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.navy } } }));
+  const P = { fill: { color: C.tint } };
+  const lab = (t) => ({ text: t, options: { bold: true } });
+  const rows = [
+    [lab("Pipeline"), { text: "get data → read packets → label → today's method → our method → results", options: { colspan: 2 } }],
+    [lab("Tools"), { text: "NumPy, pandas, scikit-learn, XGBoost" }, { text: "NumPy, pandas, scikit-learn, XGBoost + PyTorch", options: P }],
+    [lab("What is kept"), { text: "1 packet in N" }, { text: [bold("every packet")], options: P }],
+    [lab("What is reported"), { text: "only connections with a kept packet" }, { text: "all connections, in a few shared summaries", options: P }],
+    [lab("Report size every 5 s"),
+      { text: [{ text: "keep 1 in 10  →  2,378 bytes", options: { breakLine: true } }, { text: "keep 1 in 100  →  372 bytes", options: { breakLine: true } }, { text: "keep 1 in 1000  →  46 bytes" }] },
+      { text: [{ text: "49 shared summaries  =  2,401 bytes", options: { breakLine: true } }, { text: "8 shared summaries  =  392 bytes", options: { breakLine: true } }, { text: "1 shared summary  =  49 bytes" }], options: P }],
+    [lab("Detectors"), { text: "Random Forest, XGBoost, neural network" }, { text: "Random Forest, XGBoost, neural network", options: P }],
+    [lab("Metrics"), { text: "recall, precision, F1, false alarms, AUPRC" }, { text: "recall, precision, F1, false alarms, AUPRC", options: P }],
+  ];
+  s.addTable([hdr, ...rows], { x: M, y: 1.9, w: W - 2 * M, colW: [2.7, 4.75, 4.48], fontFace: "Calibri", fontSize: 15,
+    color: C.navy, fill: { color: C.white }, border: { type: "solid", pt: 0.5, color: C.line }, valign: "middle", margin: 0.06,
+    rowH: [0.38, 0.43, 0.43, 0.43, 0.43, 1.0, 0.43, 0.43] });
+  banner(s, "Report size = the router's budget. Same budget for both; only what is inside changes.  3 sizes × 2 methods × 3 detectors = 18 runs.", 6.3);
+}
 
 // 6 Result 1: main figure
 s = slide("Result 1: same report size, far more attacks caught", "All 5 MS2 metrics, Random Forest; compare the same shade on both sides", "MS3 · First results",
