@@ -1,4 +1,4 @@
-// MS3 deck: experimental setup, first results, interpretation, problems, plan before MS4.
+// MS3 deck: experimental setup, first results, problems and plan before MS4.
 // Same visual style as the MS1/MS2 deck (ms1&ms2/build/build_deck_encoding.js).
 // Run from this folder: NODE_PATH=<folder with pptxgenjs>/node_modules node build_deck_ms3.js
 // Figures come from make_deck_figures.py (run that first).
@@ -61,7 +61,7 @@ T(s, NAMES, { x: M, y: 5.9, w: 8, h: 0.4, fontSize: 15, color: "AFC3DB" });
 s.addNotes("Today we show the first results of our experiment. In one sentence: when both methods send the same number of bytes, our report lets the detector catch far more attacks than sampling 1 packet in N.");
 
 // 2 Recap (+ today's outline in the subtitle)
-s = slide("Recap: what we compare", "From MS1 and MS2 · today: our encoding on our data, setup, first results, interpretation, problems, plan", "MS1–MS2 · Recap",
+s = slide("Recap: what we compare", "From MS1 and MS2 · today: our encoding on our data, setup, first results, problems and plan", "MS1–MS2 · Recap",
   "Today we show the experimental setup, the first results, what they mean, the problems we met, and what we finish before MS4. First a one-slide reminder. Today, the router keeps only 1 packet in N and throws the rest away, so many attacks never reach the detector. Our method keeps every packet: each packet adds a few learned numbers into one of a few shared summaries. The fair test is that both reports have exactly the same size. MS3 tests RQ1. RQ2, the comparison with a hand-designed summary, is planned for MS4.");
 card(s, M, 2.0, 5.85, 2.3, "Today's method: keep 1 packet in N", [
   { text: "The router keeps 1 packet in N and throws the rest away.", options: { breakLine: true } },
@@ -234,42 +234,33 @@ card(s, 8.55, 1.85, 4.08, 1.55, "What \"vanished\" means", "The router kept none
 card(s, 8.55, 3.52, 4.08, 1.55, "Why it happens", "Attack connections are short: a PortScan connection is 1–2 packets. Keep 1 in 100 → almost never one is kept.", false, 13);
 card(s, 8.55, 5.19, 4.08, 1.6, "Our method: 0 vanished", "Every packet is added into a summary, so every attack connection reaches the detector, at every size.", true, 13);
 
-// 10 Interpretation
-s = slide("Interpretation", "What the first results suggest, and what is still uncertain", "MS3 · Interpretation",
-  "What the results suggest: the main weakness of today's method is that packets are thrown away, and our report fixes that at the same size. This is first evidence for RQ1 with all three detectors. The price is sharing: with very few summaries we get more false alarms and cannot point to the attacker. What is uncertain: ours raises more false alarms, most with one summary; attacks are about half of our test connections, we used one day of one dataset, and RQ2 is not tested yet.");
-card(s, M, 2.0, 5.85, 4.05, "What the results suggest", bullets([
-  "Throwing packets away is the main problem of today's method: attacks vanish before any detector sees them.",
-  "With the same report size, our report lets the detector catch far more attacks (recall 94 / 86 / 77 vs 49 / 10 / 1), with all 3 detectors.",
-  "The cost is sharing: with very few summaries, false alarms rise and the report cannot point to the attacker.",
-  "First evidence for RQ1: yes, at the same size."]), false, 16);
-card(s, M + 6.08, 2.0, 5.85, 4.05, "What is still uncertain", bullets([
-  "Ours raises more false alarms, most with 1 summary (32 vs 1 of 100).",
-  "Attacks are about half of our test connections; in real networks they are much rarer, so precision would drop for both methods.",
-  "One day of one dataset, random split by connection.",
-  "RQ2 (learned vs hand-designed summary) is not tested yet."]), true, 16);
-banner(s, "Same bytes, far more attacks caught: the gain is real, but false alarms at tiny sizes are the open problem.", 6.25);
+// 10 Problems encountered + plan before MS4 (one slide, 2 columns, short)
+s = slide("Problems we met and plan before MS4", "Left: what went wrong and what we did · Right: what we finish next", "MS3 · Problems · Plan",
+  "On the left are the problems we met. First, the data was messy: the packet file is pcapng, so we wrote our own reader; 407,188 packets were saved twice and we removed the copies; and 308,345 packets had mixed labels in the same minute, so we marked them uncertain. " +
+  "Second, our small 18-byte report stores each number in only 2 bytes, but some sums grew up to about 185,000, which does not fit. So we store a shrunk version of each sum, its logarithm, which always fits. " +
+  "Third, with only one shared summary, all connections are added together, so the detector can say that an attack is happening in these 5 seconds, but not which connection is the attacker. " +
+  "On the right is the plan before MS4. First, a fair check: compare both methods at the same number of false alarms, with the alarm bar chosen on training data. " +
+  "Second, more data: train on earlier days and test on later ones, and add CSE-CIC-IDS2018 and UNSW-NB15, as planned in MS2. " +
+  "Third, check that a real router can do this fast enough: measure the work per packet and the memory it needs.");
+{
+  const cw = (W - 2 * M - 0.3) / 2, y0 = 2.1, h0 = 3.9;
+  const item = (head, fix, last) => [
+    { text: head, options: { bullet: { indent: 18 }, bold: true, paraSpaceAfter: 16 } },
+    { text: "→ " + fix, options: { softBreakBefore: true, breakLine: !last, color: C.grey } },
+  ];
+  card(s, M, y0, cw, h0, "Problems we met", [
+    ...item("Messy data: duplicate packets, mixed labels", "we cleaned it (removed copies, marked unclear packets)"),
+    ...item("Some sums were too big for 2 bytes", "we store a shrunk version of each sum (its log)"),
+    ...item("With 1 summary, all connections are mixed", "we can tell an attack is happening, not which connection", true),
+  ], false, 17);
+  card(s, M + cw + 0.3, y0, cw, h0, "Plan before MS4", [
+    ...item("A fair check", "compare both methods at the same false alarms"),
+    ...item("More data", "more days, and 2 more datasets (as in MS2)"),
+    ...item("Can a real router do it?", "measure the time and memory per packet", true),
+  ], true, 17);
+}
 
-// 11 Problems encountered + plan before MS4 (one slide)
-s = slide("Problems encountered and plan before MS4", "Left: what went wrong and what we did · Right: what we finish next", "MS3 · Problems · Plan",
-  "On the left are the problems we met. Some were about the data: the file format, duplicated packets and connections with mixed labels. Some were about our method: lost DDoS records, numbers too big for 2 bytes, and too many false alarms. Each row shows what we did about it. " +
-  "On the right is the plan before MS4. We compare both methods at equal false alarms, with the alarm bar chosen on held-out training data. We add the hand-designed summary to answer RQ2. We test on the other days and datasets named in MS2, with earlier days for training and later days for testing. We use a realistic share of attacks, try other summary sizes, and report the cost on the router.");
-tbl(s, [["Problem", "What we did"],
-  ["Packet file is pcapng, not pcap", "Wrote our own fast reader"],
-  ["Some packets were saved twice", "Removed 407,188 copies"],
-  ["Mixed labels in the same minute", "308,345 packets marked 'uncertain'"],
-  ["Only 34 DDoS records left when uncertain packets were dropped", "Keep them, but they do not decide the label: 1,889"],
-  ["2-byte numbers overflow (sums up to ~185,000)", "18-B summary stores log values"],
-  ["Ours raised more false alarms", "Open: compare at equal false alarms (plan 1)"],
-  ["1 summary cannot point to the attacker", "Open: less sharing (plan 5)"]], [3.05, 2.8], 2.0, 12, 0.56, M, 5.85);
-tbl(s, [["#", "Plan before MS4", "Why"],
-  ["1", "Compare at equal false alarms (bar chosen on training data)", "A fair false-alarm check"],
-  ["2", "Hand-designed summary, same bytes", red("Answer RQ2")],
-  ["3", "Train on earlier days, test on later; add CSE-CIC-IDS2018, UNSW-NB15", "The MS2 plan"],
-  ["4", "A realistic, much smaller share of attacks", "Real-world precision"],
-  ["5", "Other summary sizes (4, 16 numbers), less sharing", "Fewer false alarms"],
-  ["6", "Measure router cost: work per packet, memory", "Show it is practical"]], [0.4, 3.4, 2.05], 2.0, 12, 0.64, M + 6.08, 5.85);
-
-// 12 Closing
+// 11 Closing
 s = pres.addSlide({ masterName: "DARK" });
 T(s, "Thank you, questions?", { x: M, y: 2.6, w: 12, h: 1.0, fontSize: 40, bold: true, color: C.white, valign: "middle" });
 T(s, "Same report size, every packet counted: far more attacks caught", { x: M, y: 3.7, w: 12, h: 0.6, fontSize: 20, color: "DCE6F2" });
