@@ -130,7 +130,7 @@ s = slide("Our encoding on our data, in 4 steps",
 s = slide("Setup 1: dataset, topology and scenario", "One real recorded day of a company network under attack", "MS3 · Setup",
   "We use the public CIC-IDS2017 dataset, Friday 7 July 2017. The topology is the network where this dataset was recorded, simplified: " +
   "the attackers are on the internet, the company network with a web server and office PCs is the victim, and every packet was recorded at the entrance between them. " +
-  "The CIC-IDS2017 researchers built this network. We did not build a real router: our Python code plays the router at that entrance, the recording spot. A real company looks the same: a router at the entrance sees every packet going in and out. " +
+  "The CIC-IDS2017 researchers built this network. We simulate the router in software at that entrance, the recording spot: this is called trace-driven simulation, the usual way to test router methods, because real routers cannot be reprogrammed for research. Our code does exactly what the router would do, packet by packet, in time order. A real company looks the same: a router at the entrance sees every packet going in and out. " +
   "Our code reads the recording packet by packet, exactly as this router would, and runs today's method and ours on the same packets, so the comparison is fair. " +
   "The day has normal traffic plus three attacks: Bot in the morning, PortScan and DDoS in the afternoon; 9.5 million packets in about 397 thousand connections. " +
   "We split by connection, 70 percent for training and 30 percent for testing, which gives 113,859 test connections.");
@@ -146,12 +146,12 @@ s = slide("Setup 1: dataset, topology and scenario", "One real recorded day of a
   tb(M + 4.3, 3.33, "Router", "every packet passes here (recorded)", true);
   arr(M + 7.73, M + 8.43);
   tb(M + 8.53, 3.4, "Company network", "web server + office PCs (victims)");
-  T(s, [{ text: "The CIC-IDS2017 researchers built this network and recorded every packet at its entrance. " }, bold("We have no real router: our code plays it."), { text: "", options: { breakLine: true } },
-        { text: "A real company looks the same: its router sits at the entrance and sees every packet in and out.", options: { italic: true, color: C.grey } }],
+  T(s, [{ text: "The CIC-IDS2017 researchers built this network and recorded every packet at its entrance. " }, bold("We simulate the router in software on this recording."), { text: "", options: { breakLine: true } },
+        { text: "Trace-driven simulation: the usual way to test router methods. A real company's router sits at the same spot.", options: { italic: true, color: C.grey } }],
     { x: M, y: 3.1, w: W - 2 * M, h: 0.6, fontSize: 14, valign: "middle" });
   const rows = [
     ["Dataset", [bold("CIC-IDS2017"), { text: ", public · Friday 7 July 2017 · 8 hours" }]],
-    ["How we run it", [{ text: "Our code plays the router: it reads the recording packet by packet and runs " }, bold("both methods on the same packets")]],
+    ["How we run it", [{ text: "The simulated router reads the recording packet by packet and runs " }, bold("both methods on the same packets")]],
     ["Scenario", [{ text: "Normal traffic all day + 3 attacks: " }, bold("Bot"), { text: " (morning), " }, bold("PortScan"), { text: " and " }, bold("DDoS"), { text: " (afternoon)" }]],
     ["Size", [bold("9.5 million packets"), { text: " in " }, bold("396,924 connections")]],
     ["Train / test", [{ text: "70% / 30%, by connection (a connection is never in both) · " }, bold("113,859 test connections")]],
