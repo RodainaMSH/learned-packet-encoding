@@ -205,14 +205,12 @@ T(s, [red("Why more false alarms?  →  "),
 // 7 Result 2: XGBoost
 s = slide("Result 2: XGBoost tells the same story", "Same figure, second detector (XGBoost, as planned in MS2)", "MS3 · First results",
   "With XGBoost, the detector we planned in MS2, the picture is the same: today's method drops to 1 attack in 100 at the tiny size, ours still catches 83 or more. Green arrows under each metric show which way is better: higher for recall, precision, F1 and AUPRC, lower for false alarms. XGBoost raises more false alarms with our report than Random Forest does: 21, 41 and 50 out of 100.");
-pic(s, "deck_fig_all_metrics_xgboost.png", M, 1.84, W - 2 * M, 4.36);
-banner(s, "Recall: today 51 / 10 / 1, ours 98 / 94 / 83. But more false alarms than Random Forest: 21 / 41 / 50.", 6.25);
+pic(s, "deck_fig_all_metrics_xgboost.png", M, 1.84, W - 2 * M, 4.9);
 
 // 8 Result 3: Neural network
 s = slide("Result 3: the neural network tells the same story", "Same figure, third detector", "MS3 · First results",
-  "The small neural network catches the most attacks with our report, 99, 97 and 89 out of 100, but it also raises the most false alarms. Across the three detectors, Random Forest gives the best balance, so it is our main detector.");
-pic(s, "deck_fig_all_metrics_neural_network.png", M, 1.84, W - 2 * M, 4.36);
-banner(s, "Catches the most (99 / 97 / 89) but the most false alarms (31 / 61 / 67): Random Forest is our main detector.", 6.25);
+  "The small neural network catches the most attacks with our report, 99, 97 and 89 out of 100, but it also raises the most false alarms, 31, 61 and 67 out of 100. Across the three detectors, Random Forest gives the best balance, so it is our main detector.");
+pic(s, "deck_fig_all_metrics_neural_network.png", M, 1.84, W - 2 * M, 4.9);
 
 // 9 Result 4: vanished
 s = slide("Result 4: why today's method misses attacks", "Attack connections that never reach the detector (no packet kept)", "MS3 · First results",
