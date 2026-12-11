@@ -128,7 +128,7 @@ s = slide("Our encoding on our data, in 4 steps",
 
 // 4 Setup: dataset and topology
 s = slide("Setup 1: dataset, topology and scenario", "One real recorded day; the router is replayed in software", "MS3 · Setup",
-  "We use the public CIC-IDS2017 dataset, Friday 7 July 2017. The attackers sit outside the firewall; inside is the victim network with a web server and office PCs. Every packet was recorded at the victim network. Our experiment replays these recorded packets in software, one by one, as if a router saw them, and runs today's method and ours on the same stream. The scenario has normal traffic and three attacks: Bot in the morning, PortScan and DDoS in the afternoon. We split connections 70% for training and 30% for testing.");
+  "We use the public CIC-IDS2017 dataset, Friday 7 July 2017: researchers built a small company network and attacked it for one day. The attackers sit outside on the internet; their traffic passes the firewall, so in the data it appears to come from 172.16.0.1. Inside is the victim network with a web server and office PCs. Every packet was recorded at the edge of the victim network, and that is exactly where our router sits. We read this recording packet by packet, as this router would see them, and run today's method and ours on the same packets, so the comparison is fair. The scenario has normal traffic and three attacks: Bot in the morning, PortScan and DDoS in the afternoon. We split connections 70% for training and 30% for testing.");
 // topology
 const tb = (x, y, w, h, title, body, hl) => { box(s, x, y, w, h, hl ? C.tint : C.white, hl ? C.coral : C.line); T(s, title, { x: x + 0.08, y: y + 0.06, w: w - 0.16, h: 0.36, fontSize: 14, bold: true, color: hl ? C.coral : C.navy, align: "center" }); T(s, body, { x: x + 0.08, y: y + 0.42, w: w - 0.16, h: h - 0.48, fontSize: 12, color: C.grey, align: "center" }); };
 T(s, "TOPOLOGY (CIC-IDS2017 testbed)", { x: M, y: 1.95, w: 5, h: 0.3, fontSize: 11, bold: true, color: C.teal });
@@ -136,11 +136,11 @@ tb(M, 2.35, 1.75, 1.35, "Attackers", "outside network\n205.174.165.x", true);
 tb(M + 2.15, 2.35, 1.75, 1.35, "Firewall", "attacks appear from 172.16.0.1");
 tb(M + 4.3, 2.35, 1.75, 1.35, "Victim network", "web server 192.168.10.50\noffice PCs 192.168.10.x");
 arrow(s, M + 1.78, 3.02, M + 2.12, 3.02, C.coral); arrow(s, M + 3.93, 3.02, M + 4.27, 3.02, C.coral);
-box(s, M + 4.3, 3.95, 1.75, 0.42, C.ice, C.line);
-T(s, "packets recorded here", { x: M + 4.3, y: 3.95, w: 1.75, h: 0.42, fontSize: 11.5, bold: true, align: "center", valign: "middle" });
+box(s, M + 4.125, 3.95, 2.1, 0.55, C.tint, C.coral);
+T(s, [{ text: "Our router sits here", options: { bold: true, color: C.coral, breakLine: true } }, { text: "(every packet recorded)", options: { fontSize: 11, color: C.grey } }], { x: M + 4.125, y: 3.95, w: 2.1, h: 0.55, fontSize: 13, align: "center", valign: "middle", margin: 0 });
 s.addShape(pres.shapes.LINE, { x: M + 5.175, y: 3.7, w: 0, h: 0.25, line: { color: C.grey, width: 1.25 } });
-box(s, M, 4.65, 6.05, 1.25, C.white, C.line);
-T(s, [bold("Our experiment: "), { text: "the recorded packets are replayed in software, one by one, as if a router saw them. Today's method and ours run on the same packet stream." }], { x: M + 0.12, y: 4.72, w: 5.8, h: 1.1, fontSize: 13.5 });
+box(s, M, 4.75, 6.05, 0.95, C.white, C.line);
+T(s, [bold("Our experiment: "), { text: "we read the recording packet by packet, as this router would see them, and run both methods on it (today's and ours)." }], { x: M + 0.12, y: 4.8, w: 5.8, h: 0.85, fontSize: 14.5, valign: "middle" });
 tbl(s, [["Fact", "Value"],
   ["Dataset", "CIC-IDS2017, Friday 7 July 2017 (8 hours)"],
   ["Packets used", "9,507,152 (IPv4 TCP/UDP, copies removed)"],
