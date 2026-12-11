@@ -195,12 +195,20 @@ s = slide("Setup 2: tools and settings", "The same settings for both methods; on
 
 // 6 Result 1: main figure
 s = slide("Result 1: same report size, far more attacks caught", "All 5 MS2 metrics, Random Forest; compare the same shade on both sides", "MS3 · First results",
-  "Left is today's method, right is ours; the same shade means the same report size. The green arrows under each metric say which way is better: higher for recall, precision, F1 and AUPRC, lower for false alarms. Look at recall, attacks caught out of 100: today 49, 10 and 1; ours 94, 86 and 77. Precision, F1 and AUPRC are also higher for ours. The one place we lose is false alarms at the smaller sizes, up to 32 out of 100 normal connections with one summary, against 1 for today's method. One summary holds every connection: when an attack is in it, the whole summary looks like an attack, so the normal connections in it are flagged too. Slide 10 checks this fairly, with equal false alarms.");
-pic(s, "deck_fig_all_metrics_random_forest.png", M, 1.8, W - 2 * M, 4.2);
-box(s, M, 6.12, W - 2 * M, 0.6, C.tint, C.coral);
-T(s, [red("Why more false alarms?  →  "),
-      { text: "Our summary holds every connection. When an attack is in it, the whole summary looks like an attack, so normal connections are flagged too." }],
-  { x: M + 0.12, y: 6.12, w: W - 2 * M - 0.24, h: 0.6, fontSize: 14, valign: "middle" });
+  "Left is today's method, right is ours; the same shade means the same report size. The green arrows under each metric say which way is better: higher for recall, precision, F1 and AUPRC, lower for false alarms. Look at recall, attacks caught out of 100: today 49, 10 and 1; ours 94, 86 and 77. Precision, F1 and AUPRC are also higher for ours. The one place we lose is false alarms at the smaller sizes, up to 32 out of 100 normal connections with one summary, against 1 for today's method. One summary holds every connection: when an attack is in it, the whole summary looks like an attack, so the normal connections in it are flagged too. But we do not catch more just because we raise more alarms: at the big size ours has fewer false alarms than today, 12 against 13 out of 100, and still catches 94 attacks against 49. And AUPRC, which looks at every possible alarm bar, is higher for ours at every size: 55, 52 and 50 against 40, 23 and 20.");
+pic(s, "deck_fig_all_metrics_random_forest.png", M, 1.8, W - 2 * M, 4.15);
+{
+  const bw = (W - 2 * M - 0.2) / 2, by = 6.02, bh = 0.9;
+  box(s, M, by, bw, bh, C.tint, C.coral);
+  T(s, [red("Why more false alarms?  "),
+        { text: "Our summary holds every connection. When an attack is in it, the whole summary looks like an attack, so normal connections are flagged too." }],
+    { x: M + 0.12, y: by, w: bw - 0.24, h: bh, fontSize: 13, valign: "middle" });
+  box(s, M + bw + 0.2, by, bw, bh, C.ice, C.navy);
+  T(s, [bold("But not why we catch more:  "),
+        { text: "at the big size ours has " }, bold("fewer"), { text: " false alarms (12 vs 13) and still catches " }, bold("94 vs 49"),
+        { text: ". AUPRC (all alarm bars) is higher at every size." }],
+    { x: M + bw + 0.32, y: by, w: bw - 0.24, h: bh, fontSize: 13, valign: "middle" });
+}
 
 // 7 Result 2: XGBoost
 s = slide("Result 2: XGBoost tells the same story", "Same figure, second detector (XGBoost, as planned in MS2)", "MS3 · First results",
@@ -226,57 +234,42 @@ card(s, 8.55, 1.85, 4.08, 1.55, "What \"vanished\" means", "The router kept none
 card(s, 8.55, 3.52, 4.08, 1.55, "Why it happens", "Attack connections are short: a PortScan connection is 1–2 packets. Keep 1 in 100 → almost never one is kept.", false, 13);
 card(s, 8.55, 5.19, 4.08, 1.6, "Our method: 0 vanished", "Every packet is added into a summary, so every attack connection reaches the detector, at every size.", true, 13);
 
-// 10 Result 5: same false alarms
-s = slide("Result 5: a fairer check with equal false alarms", "We raised our alarm bar until our false alarms equal today's, then counted again (Random Forest)", "MS3 · First results",
-  "Our method raises more false alarms, so we made the check fairer. We made our detector stricter until its false alarms were equal to today's, and counted the attacks caught again. At the two bigger sizes ours still wins clearly. With one summary for the whole network it cannot point to the attacker, but it can still say that an attack is happening in these 5 seconds.");
-tbl(s, [["Report size", "False alarms (both)", "Bot caught", "PortScan caught", "DDoS caught"],
-  ["Big (1 in 10 vs 49 summaries)", "13.4%", "49.3% → " , "19.0% → ", "77.7% → "],
-  ["Middle (1 in 100 vs 8 summaries)", "3.4%", "10.8% → ", "2.1% → ", "18.4% → "],
-  ["Tiny (1 in 1000 vs 1 summary)", "0.8%", "0.6% → ", "0.2% → ", "1.9% → "]].map((r, i) => i === 0 ? r : r.map((c, j) => {
-    const ours = [["87.0%", "99.7%", "99.8%"], ["27.2%", "86.1%", "27.8%"], ["0%", "0%", "0%"]][i - 1];
-    return j >= 2 ? { text: [{ text: c }, { text: ours[j - 2], options: { bold: true, color: i < 3 ? C.coral : C.navy } }] } : c;
-  })), [3.6, 2.2, 2.0, 2.1, 2.03], 2.0, 14.5, 0.55);
-T(s, "today → ours", { x: M, y: 4.25, w: 6, h: 0.3, fontSize: 12, italic: true, color: C.grey });
-card(s, M, 4.65, 11.93, 1.4, "And with 1 summary: 'is the network under attack in these 5 seconds?'", [
-  { text: "With equal false alarms (about 7 of 100 normal 5-s windows), attack windows flagged: today " }, bold("35%"), { text: " → ours " }, red("57%"), { text: " (49-B summary) and " }, red("63%"), { text: " (18-B summary)." }], false, 14);
-banner(s, "Bigger sizes: ours wins even at equal false alarms. Tiny size: ours tells THAT an attack happens, not WHO.", 6.25);
-
-// 11 Interpretation
+// 10 Interpretation
 s = slide("Interpretation", "What the first results suggest, and what is still uncertain", "MS3 · Interpretation",
-  "What the results suggest: the main weakness of today's method is that packets are thrown away, and our report fixes that at the same size. This is first evidence for RQ1 with all three detectors. The price is sharing: with very few summaries we get more false alarms and cannot point to the attacker. What is uncertain: the fair alarm bar was picked on the test data, attacks are about half of our test connections, we used one day of one dataset, and RQ2 is not tested yet.");
+  "What the results suggest: the main weakness of today's method is that packets are thrown away, and our report fixes that at the same size. This is first evidence for RQ1 with all three detectors. The price is sharing: with very few summaries we get more false alarms and cannot point to the attacker. What is uncertain: ours raises more false alarms, most with one summary; attacks are about half of our test connections, we used one day of one dataset, and RQ2 is not tested yet.");
 card(s, M, 2.0, 5.85, 4.05, "What the results suggest", bullets([
   "Throwing packets away is the main problem of today's method: attacks vanish before any detector sees them.",
   "With the same report size, our report lets the detector catch far more attacks (recall 94 / 86 / 77 vs 49 / 10 / 1), with all 3 detectors.",
   "The cost is sharing: with very few summaries, false alarms rise and the report cannot point to the attacker.",
   "First evidence for RQ1: yes, at the same size."]), false, 16);
 card(s, M + 6.08, 2.0, 5.85, 4.05, "What is still uncertain", bullets([
-  "The equal-false-alarm bar was chosen on the test data: slightly optimistic.",
+  "Ours raises more false alarms, most with 1 summary (32 vs 1 of 100).",
   "Attacks are about half of our test connections; in real networks they are much rarer, so precision would drop for both methods.",
   "One day of one dataset, random split by connection.",
   "RQ2 (learned vs hand-designed summary) is not tested yet."]), true, 16);
 banner(s, "Same bytes, far more attacks caught: the gain is real, but false alarms at tiny sizes are the open problem.", 6.25);
 
-// 12 Problems encountered + plan before MS4 (one slide)
+// 11 Problems encountered + plan before MS4 (one slide)
 s = slide("Problems encountered and plan before MS4", "Left: what went wrong and what we did · Right: what we finish next", "MS3 · Problems · Plan",
   "On the left are the problems we met. Some were about the data: the file format, duplicated packets and connections with mixed labels. Some were about our method: lost DDoS records, numbers too big for 2 bytes, and too many false alarms. Each row shows what we did about it. " +
-  "On the right is the plan before MS4. We choose the alarm bar on held-out training data. We add the hand-designed summary to answer RQ2. We test on the other days and datasets named in MS2, with earlier days for training and later days for testing. We use a realistic share of attacks, try other summary sizes, and report the cost on the router.");
+  "On the right is the plan before MS4. We compare both methods at equal false alarms, with the alarm bar chosen on held-out training data. We add the hand-designed summary to answer RQ2. We test on the other days and datasets named in MS2, with earlier days for training and later days for testing. We use a realistic share of attacks, try other summary sizes, and report the cost on the router.");
 tbl(s, [["Problem", "What we did"],
   ["Packet file is pcapng, not pcap", "Wrote our own fast reader"],
   ["Some packets were saved twice", "Removed 407,188 copies"],
   ["Mixed labels in the same minute", "308,345 packets marked 'uncertain'"],
   ["Only 34 DDoS records left when uncertain packets were dropped", "Keep them, but they do not decide the label: 1,889"],
   ["2-byte numbers overflow (sums up to ~185,000)", "18-B summary stores log values"],
-  ["Ours raised more false alarms", "Equal-false-alarm check (Result 5)"],
-  ["1 summary cannot point to the attacker", "'Attack in these 5 s?' check"]], [3.05, 2.8], 2.0, 12, 0.56, M, 5.85);
+  ["Ours raised more false alarms", "Open: compare at equal false alarms (plan 1)"],
+  ["1 summary cannot point to the attacker", "Open: less sharing (plan 5)"]], [3.05, 2.8], 2.0, 12, 0.56, M, 5.85);
 tbl(s, [["#", "Plan before MS4", "Why"],
-  ["1", "Choose the alarm bar on held-out training data", "Remove the optimism in Result 5"],
+  ["1", "Compare at equal false alarms (bar chosen on training data)", "A fair false-alarm check"],
   ["2", "Hand-designed summary, same bytes", red("Answer RQ2")],
   ["3", "Train on earlier days, test on later; add CSE-CIC-IDS2018, UNSW-NB15", "The MS2 plan"],
   ["4", "A realistic, much smaller share of attacks", "Real-world precision"],
   ["5", "Other summary sizes (4, 16 numbers), less sharing", "Fewer false alarms"],
   ["6", "Measure router cost: work per packet, memory", "Show it is practical"]], [0.4, 3.4, 2.05], 2.0, 12, 0.64, M + 6.08, 5.85);
 
-// 13 Closing
+// 12 Closing
 s = pres.addSlide({ masterName: "DARK" });
 T(s, "Thank you, questions?", { x: M, y: 2.6, w: 12, h: 1.0, fontSize: 40, bold: true, color: C.white, valign: "middle" });
 T(s, "Same report size, every packet counted: far more attacks caught", { x: M, y: 3.7, w: 12, h: 0.6, fontSize: 20, color: "DCE6F2" });
