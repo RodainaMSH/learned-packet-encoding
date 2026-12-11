@@ -196,13 +196,11 @@ s = slide("Setup 2: tools and settings", "The same settings for both methods; on
 // 6 Result 1: main figure
 s = slide("Result 1: same report size, far more attacks caught", "All 5 MS2 metrics, Random Forest; compare the same shade on both sides", "MS3 · First results",
   "Left is today's method, right is ours; the same shade means the same report size. The green arrows under each metric say which way is better: higher for recall, precision, F1 and AUPRC, lower for false alarms. Look at recall, attacks caught out of 100: today 49, 10 and 1; ours 94, 86 and 77. Precision, F1 and AUPRC are also higher for ours. The one place we lose is false alarms at the smaller sizes, up to 32 out of 100 normal connections with one summary, against 1 for today's method. One summary holds every connection: when an attack is in it, the whole summary looks like an attack, so the normal connections in it are flagged too. Slide 10 checks this fairly, with equal false alarms.");
-pic(s, "deck_fig_all_metrics_random_forest.png", M, 1.8, W - 2 * M, 3.9);
-box(s, M, 5.78, W - 2 * M, 0.58, C.tint, C.coral);
+pic(s, "deck_fig_all_metrics_random_forest.png", M, 1.8, W - 2 * M, 4.2);
+box(s, M, 6.12, W - 2 * M, 0.6, C.tint, C.coral);
 T(s, [red("Why more false alarms?  →  "),
       { text: "Our summary holds every connection. When an attack is in it, the whole summary looks like an attack, so normal connections are flagged too." }],
-  { x: M + 0.12, y: 5.78, w: W - 2 * M - 0.24, h: 0.58, fontSize: 14, valign: "middle" });
-box(s, M, 6.44, W - 2 * M, 0.48, C.navy, C.navy);
-T(s, "At 372 bytes every 5 s: today catches 10 of 100 attacks, ours 86.", { x: M + 0.2, y: 6.44, w: W - 2 * M - 0.4, h: 0.48, fontSize: 15, italic: true, color: C.white, valign: "middle" });
+  { x: M + 0.12, y: 6.12, w: W - 2 * M - 0.24, h: 0.6, fontSize: 14, valign: "middle" });
 
 // 7 Result 2: XGBoost
 s = slide("Result 2: XGBoost tells the same story", "Same figure, second detector (XGBoost, as planned in MS2)", "MS3 · First results",
