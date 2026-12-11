@@ -212,13 +212,20 @@ s = slide("Result 3: the neural network tells the same story", "Same figure, thi
   "The small neural network catches the most attacks with our report, 99, 97 and 89 out of 100, but it also raises the most false alarms, 31, 61 and 67 out of 100. Across the three detectors, Random Forest gives the best balance, so it is our main detector.");
 pic(s, "deck_fig_all_metrics_neural_network.png", M, 1.84, W - 2 * M, 4.9);
 
-// 9 Result 4: vanished
-s = slide("Result 4: why today's method misses attacks", "Attack connections that never reach the detector (no packet kept)", "MS3 · First results",
-  "This shows why today's method fails. If none of a connection's packets is kept, that connection is not in any report, so no detector can catch it. With 1 in 100, 98 of every 100 PortScan connections vanish. In our method every packet is added into a summary, so nothing vanishes.");
-pic(s, "deck_fig_vanished.png", M, 1.95, 7.6, 4.2);
-card(s, 8.55, 2.0, 4.08, 1.85, "Today's method", "Most attack connections are short. Keep 1 in 100 and almost none of their packets is kept: they vanish before any detector sees them.", false, 13.5);
-card(s, 8.55, 4.05, 4.08, 2.05, "Our method: 0 vanished", "Every packet adds its numbers into a summary, so every attack connection is in the report, at every size.", true, 13.5);
-banner(s, "At 1 in 100, 98 of 100 PortScan connections never reach the detector: no detector can catch what it never sees.", 6.25);
+// 9 Result 4: vanished attacks (extra measure, not an MS2 metric); chart + 3 cards
+s = slide("Result 4: attacks that vanish before the detector", "Extra measure (not one of the 5 MS2 metrics): it explains why today's method catches so few", "MS3 · First results",
+  "This is an extra measure, not one of the five MS2 metrics. An attack connection vanishes when the router keeps none of its packets: it is not in the report at all, so the detector never sees it. That is not a detection mistake; the detector never had a chance. " +
+  "Attack connections are short; a PortScan connection is usually one or two packets, so if the router keeps 1 packet in 100, almost never one of them is kept. " +
+  "The chart shows today's method: out of 100 attack connections, how many vanished, for each attack and each sampling rate. At 1 in 100: 89 for Bot, 98 for PortScan, 81 for DDoS. DDoS vanishes less at 1 in 10 because its connections have more packets. " +
+  "With our method the answer is 0 at every size, because every packet is added into a summary; that is why there are no blue bars. " +
+  "This explains slide 6: at 1 in 100, about 89 of 100 attack connections vanish, so today's method can catch at most about 11 of 100, and it caught 10.");
+T(s, [bold("Today's method: "), { text: "attack connections that vanished, out of 100  " }, { text: "(▼ lower = better)", options: { color: C.green, bold: true } }],
+  { x: M, y: 1.85, w: 7.6, h: 0.36, fontSize: 14 });
+pic(s, "deck_fig_vanished.png", M, 2.25, 7.6, 3.9);
+card(s, 8.55, 1.85, 4.08, 1.38, "What \"vanished\" means", "The router kept none of the connection's packets, so it is not in the report. The detector never sees it.", false, 13);
+card(s, 8.55, 3.33, 4.08, 1.38, "Why it happens", "Attack connections are short: a PortScan connection is 1–2 packets. Keep 1 in 100 → almost never one is kept.", false, 13);
+card(s, 8.55, 4.81, 4.08, 1.34, "Our method: 0 vanished", "Every packet is added into a summary, so every attack connection reaches the detector, at every size.", true, 13);
+banner(s, "This explains slide 6: at 1 in 100, 89 of 100 attack connections vanish, so today can catch at most ~11. It caught 10.", 6.25);
 
 // 10 Result 5: same false alarms
 s = slide("Result 5: a fairer check with equal false alarms", "We raised our alarm bar until our false alarms equal today's, then counted again (Random Forest)", "MS3 · First results",
