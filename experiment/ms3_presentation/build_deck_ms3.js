@@ -76,45 +76,54 @@ tbl(s, [["", "Research question", "Status"],
   ["RQ2", "Does a summary learned for attack detection beat a fixed (hand-designed) design?", "Planned for MS4"]], [0.9, 8.8, 2.23], 4.55, 14, 0.5);
 banner(s, "The fair test: both methods send exactly the same bytes every 5 s, and the same AI detectors read both.", 6.15);
 
-// 3 Our encoding, step by step, on our data (real numbers from the step 2-5 run logs)
-s = slide("Our encoding, step by step, on our data",
-  "Real numbers from our run (CIC-IDS2017, Friday) · example: 8 shared summaries = 392 B every 5 s · white rows = our encoding", "MS3 · Our method",
-  "This slide shows what our encoding actually did on our data, step by step, at the middle report size: 8 shared summaries, 392 bytes every 5 seconds. " +
-  "Steps 1 and 2 prepare the dataset: we read 9.5 million packets in 397 thousand connections and give each packet its true label, which is only used for training and scoring. " +
-  "Steps 3 to 7 are our encoding, what the router would do. Step 3: the addresses and ports go through CRC32, and the remainder after dividing by 8 picks the slot; for example this DDoS connection goes to slot 1. " +
-  "Step 4: size, gap and flag put the packet into one of 18 kinds; PortScan packets are almost all small SYN or small 'other' packets. " +
-  "Step 5: the table of 18 kinds times 8 numbers is learned once on the training traffic, then frozen. " +
-  "Step 6: every packet adds its kind's 8 numbers into its slot and the count goes up by one, so no packet is thrown away. " +
-  "Step 7: every 5 seconds the 8 slots are sent, 392 bytes, about the same as keeping 1 packet in 100. Step 8: the detectors read the slots; Random Forest caught 86 of 100 attack connections, today's method 10.");
+// 3 Our encoding on our data, in 4 steps (+ step 3 up close: 100 packets added into one box)
+s = slide("Our encoding on our data, in 4 steps",
+  "What the router does with every packet · our data: 9.5 million packets · 8 boxes = 392 bytes every 5 s", "MS3 · Our method",
+  "This slide shows what the router does with every packet, in 4 steps. " +
+  "Step 1: the addresses and ports go through a hash, and the result picks one of 8 boxes; in our data about 120 connections share one box in 5 seconds. " +
+  "Step 2: the packet's size, gap and flag give one of 18 kinds; for example 99 percent of PortScan packets are small SYN or small 'other' packets. " +
+  "Step 3 is the key step, shown up close below: each packet adds its kind's 8 learned numbers into its box. " +
+  "Take one web visit with 100 packets: 1 SYN, 50 small ACK and 49 large ACK. The SYN adds its row once, the small ACK row is added 50 times, the large ACK row 49 times. " +
+  "Summed up, the box holds 9, 50, 245, 1, 100, 49, 0, 0 and a count of 100. So 100 packets went in, and still only 8 numbers and one count come out. " +
+  "These numbers are for illustration; the real learned numbers are decimals. " +
+  "Step 4: every 5 seconds the 8 boxes are sent, 392 bytes, about the same as today's method keeping 1 packet in 100, then emptied. " +
+  "Because no packet is thrown away, Random Forest caught 86 of 100 attack connections with ours, and 10 with today's method.");
 {
-  const b = (t) => ({ text: t, options: { bold: true } });
+  const b = bold;
   const rows = [
-    ["1", "Read packets", "Keep WHO (addresses, ports), WHAT KIND (size, flags) and WHEN of each packet",
-     [{ text: "9,997,874 packets in the file → " }, b("9,507,152 kept"), { text: " (407,188 recording copies removed) · " }, b("396,924 connections")]],
-    ["2", "Label", "Give each packet its true label, only to train and to score (the router never sees it)",
-     [{ text: "Normal, Bot, PortScan or DDoS · 308,345 packets (3.2%) marked " }, b("uncertain"), { text: " (mixed labels)" }]],
-    ["3", "WHO → slot", "Addresses + ports → CRC32 → remainder of ÷ S = slot number",
-     [{ text: "DDoS 172.16.0.1:49533 → 192.168.10.50:80 → CRC32 2,280,741,105 → " }, b("slot 1 of 8")]],
-    ["4", "WHAT KIND", "Size (small / medium / large) × gap (short / long) × flag (SYN / ACK / other) = 1 of 18 kinds",
-     [{ text: "Normal: 41% small·short·ACK, 39% large·short·ACK · DDoS: 57% small·short·ACK · " }, b("PortScan: 99% small SYN or small 'other'")]],
-    ["5", "Learn the table", "Table: 18 kinds × 8 numbers. Starts random; learned with a small network on the training 70%, then frozen",
-     [{ text: "20 rounds (PyTorch) · error 0.90 → 0.41 → " }, b("0.31"), { text: " (rounds 1, 5, 20)" }]],
-    ["6", "Look up + ADD", "Every packet adds its kind's 8 numbers into its slot's running sum, and count + 1",
-     [{ text: "Every packet counted, " }, b("none thrown away"), { text: " · about 120 connections share each slot in 5 s" }]],
-    ["7", "Send every 5 s", "Send S slots × 49 B (13-B key + 8 numbers + count), then reset them to 0",
-     [b("8 × 49 B = 392 B"), { text: " (today's method at 1 in 100: 372 B) · 38,238 test records" }]],
-    ["8", "Detect", "Random Forest, XGBoost and a neural network read the 9 numbers of each slot",
-     [{ text: "Random Forest caught " }, b("86 of 100"), { text: " attack connections (today: 10) · 0 vanished (today: 89)" }]],
+    ["1", "Pick a box", "Addresses + ports → hash → one of 8 boxes",
+     [{ text: "About " }, b("120 connections share one box"), { text: " in 5 s" }]],
+    ["2", "Name the kind", "Size + gap + flag → one of 18 kinds",
+     [{ text: "Normal: mostly ACK · " }, b("PortScan: 99% small SYN / other")]],
+    ["3", "Add", "Add the kind's 8 learned numbers into the box",
+     [{ text: "9.5 million packets, " }, b("none thrown away")]],
+    ["4", "Send", "Every 5 s: send the boxes, empty them",
+     [b("8 × 49 B = 392 B"), { text: "  (today: 372 B)" }]],
   ];
-  const hdr = ["#", "Step", "What the step does", "What happened in our data"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.navy } } }));
-  const body = rows.map((r, i) => {
-    const fill = { color: i >= 2 && i <= 6 ? C.white : C.ice };     // white = steps 3-7, our encoding itself
-    return [{ text: r[0], options: { fill, bold: true, color: C.coral, align: "center" } },
-            { text: r[1], options: { fill, bold: true } }, { text: r[2], options: { fill } }, { text: r[3], options: { fill } }];
-  });
-  s.addTable([hdr, ...body], { x: M, y: 1.9, w: W - 2 * M, colW: [0.45, 1.75, 4.6, 5.13], fontFace: "Calibri", fontSize: 12,
-    color: C.navy, border: { type: "solid", pt: 0.5, color: C.line }, valign: "middle", margin: 0.06,
-    rowH: [0.38, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52] });
+  const hdr = ["", "Step", "What happens", "In our data"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.navy } } }));
+  const body = rows.map((r, i) => { const f = { color: i === 2 ? C.tint : C.white }; return [
+    { text: r[0], options: { bold: true, color: C.coral, align: "center", fontSize: 17, fill: f } },
+    { text: r[1], options: { bold: true, fill: f } }, { text: r[2], options: { fill: f } }, { text: r[3], options: { fill: f } }]; });
+  s.addTable([hdr, ...body], { x: M, y: 1.85, w: W - 2 * M, colW: [0.6, 2.0, 4.6, 4.73], fontFace: "Calibri", fontSize: 14,
+    color: C.navy, fill: { color: C.white }, border: { type: "solid", pt: 0.5, color: C.line }, valign: "middle", margin: 0.03,
+    rowH: [0.38, 0.42, 0.42, 0.42, 0.42] });
+  box(s, M, 4.15, W - 2 * M, 1.85, C.tint, C.coral);
+  T(s, [b("Step 3 up close: "), { text: "one web visit, 100 packets, all added into ONE box" },
+        { text: "   (numbers for illustration; the learned ones are decimals)", options: { italic: true, color: C.grey, fontSize: 12 } }],
+    { x: M + 0.15, y: 4.18, w: W - 2 * M - 0.3, h: 0.36, fontSize: 15, valign: "middle" });
+  const ph = ["Packets", "Kind's 8 numbers", "×", "Added into the box"].map((h) => ({ text: h, options: { bold: true, color: C.white, fill: { color: C.coral } } }));
+  const pr = [
+    ["1 SYN", "9, 0, 0, 1, 0, 0, 0, 0", "× 1", "9, 0, 0, 1, 0, 0, 0, 0"],
+    ["50 small ACK", "0, 1, 0, 0, 2, 0, 0, 0", "× 50", "0, 50, 0, 0, 100, 0, 0, 0"],
+    ["49 large ACK", "0, 0, 5, 0, 0, 1, 0, 0", "× 49", "0, 0, 245, 0, 0, 49, 0, 0"],
+  ].map((r) => [{ text: r[0] }, { text: r[1] }, { text: r[2], options: { align: "center" } }, { text: r[3] }]);
+  const tot = [{ text: "The box sends", options: { bold: true, color: C.coral } }, { text: "", options: {} }, { text: "=", options: { align: "center", bold: true } },
+    { text: "9, 50, 245, 1, 100, 49, 0, 0   + count 100", options: { bold: true, color: C.coral } }];
+  s.addTable([ph, ...pr, tot], { x: M + 0.15, y: 4.55, w: W - 2 * M - 0.3, colW: [2.2, 3.4, 0.8, 5.23], fontFace: "Calibri", fontSize: 12.5,
+    color: C.navy, fill: { color: C.white }, border: { type: "solid", pt: 0.5, color: C.line }, valign: "middle", margin: 0.02,
+    rowH: [0.27, 0.27, 0.27, 0.27, 0.28] });
+  s.addShape(pres.shapes.RECTANGLE, { x: M, y: 6.2, w: W - 2 * M, h: 0.5, fill: { color: C.navy }, line: { color: C.navy } });
+  T(s, "100 packets in → still 8 numbers + 1 count out.   Random Forest: ours caught 86 of 100 attacks, today's method 10.", { x: M + 0.2, y: 6.2, w: W - 2 * M - 0.4, h: 0.5, fontSize: 15, italic: true, color: C.white, valign: "middle" });
 }
 
 // 4 Setup: dataset and topology
